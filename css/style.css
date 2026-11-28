@@ -1,0 +1,106 @@
+/* Custom romantic animations & glow effects */
+@keyframes floatParticle {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(214, 107, 138, 0.5)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 25px rgba(214, 107, 138, 0.9)); transform: scale(1.04); }
+}
+@keyframes gentleWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes candleFlicker {
+  0%, 100% { transform: scale(1) translate(-50%, -50%); opacity: 0.9; }
+  50% { transform: scale(1.15, 0.9) translate(-48%, -52%); opacity: 1; filter: drop-shadow(0 0 12px #ffc107); }
+}
+@keyframes eqWave {
+  0%, 100% { height: 4px; }
+  50% { height: 22px; }
+}
+
+.flickering-flame {
+  animation: candleFlicker 1.2s infinite ease-in-out;
+}
+.shake-anim {
+  animation: shake 0.5s ease-in-out;
+}
+.pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+.box-hover:hover {
+  animation: gentleWiggle 0.6s ease-in-out infinite;
+}
+.eq-bar-1 { animation: eqWave 0.8s ease-in-out infinite; }
+.eq-bar-2 { animation: eqWave 0.6s ease-in-out infinite 0.2s; }
+.eq-bar-3 { animation: eqWave 0.9s ease-in-out infinite 0.4s; }
+.eq-bar-4 { animation: eqWave 0.7s ease-in-out infinite 0.1s; }
+.eq-bar-5 { animation: eqWave 0.85s ease-in-out infinite 0.3s; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5F7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D66B8A;
+  border-radius: 9999px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 15px 35px -5px rgba(146, 46, 80, 0.08), 0 0 15px rgba(245, 213, 223, 0.4);
+}
+
+.dark-glass-card {
+  background: rgba(36, 24, 40, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(214, 107, 138, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 25px rgba(214, 107, 138, 0.2);
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 36px 12px;
+  box-shadow: 0 10px 30px rgba(146, 46, 80, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.polaroid:hover {
+  transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+  box-shadow: 0 20px 40px rgba(146, 46, 80, 0.25);
+  z-index: 20;
+}
+
+/* Range slider custom styling */
+input[type=range] {
+  -webkit-appearance: none;
+  background: #F5D5DF;
+  border-radius: 9999px;
+  height: 6px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #D66B8A;
+  box-shadow: 0 0 10px rgba(214, 107, 138, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
