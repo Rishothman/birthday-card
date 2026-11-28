@@ -1,800 +1,1016 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>A Romantic Birthday Surprise for Thirishan</title>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Lucide Icons -->
-<script src="https://unpkg.com/lucide@latest"></script>
-<!-- Canvas Confetti -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script src="js/tailwind.config.js"></script>
-<link rel="stylesheet" href="css/style.css"/>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>A Romantic Birthday Surprise for Thirishan</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Poppins:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-[#FFF5F7] text-darkPurple font-sans antialiased overflow-x-hidden relative min-h-screen selection:bg-softPink selection:text-deepRose">
-<!-- Ambient Floating Heart Particles Container -->
-<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" id="particles-container"></div>
-<!-- Audio Element for Custom URLs/Uploads -->
-<audio id="romantic-audio" loop="" preload="auto"></audio>
-<!-- Top Floating Controls: Device Preview Toggle + Enhanced Music Player Trigger -->
-<header class="fixed top-4 inset-x-0 mx-auto max-w-6xl px-4 z-40 flex items-center justify-between pointer-events-none">
-<!-- View Switcher (Desktop Preview / Mobile Frame Mode) -->
-<div class="pointer-events-auto flex items-center gap-1.5 p-1 bg-white/85 backdrop-blur-md rounded-full shadow-lg border border-softPink/60 text-xs font-medium">
-<button class="px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 bg-primaryRose text-white shadow-sm font-semibold" id="view-mode-full" onclick="setDeviceView('desktop')">
-<i class="w-3.5 h-3.5" data-lucide="monitor"></i>
-<span class="hidden sm:inline">Desktop View</span>
-</button>
-<button class="px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 text-deepRose hover:bg-softPink/40" id="view-mode-mobile" onclick="setDeviceView('mobile')">
-<i class="w-3.5 h-3.5" data-lucide="smartphone"></i>
-<span class="hidden sm:inline">Mobile Mockup (390px)</span>
-<span class="sm:hidden">Mobile</span>
-</button>
-</div>
-<!-- Right Controls: Audio + Journey Progress -->
-<div class="pointer-events-auto flex items-center gap-3">
-<!-- Music trigger button (Opens Player / Customizer) -->
-<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-softPink/60 shadow-lg text-deepRose text-xs font-medium hover:scale-105 active:scale-95 transition-all group" id="music-toggle-btn" onclick="openMusicModal()">
-<div class="relative flex items-center justify-center text-primaryRose" id="music-disc-icon">
-<i class="w-4 h-4 transition-transform group-hover:scale-110" data-lucide="disc-3"></i>
-</div>
-<span class="font-medium" id="music-status-text">Play Melody ♡</span>
-<!-- Active sound equalizer pulse icon when playing -->
-<div class="hidden items-end gap-0.5 h-3.5 ml-0.5" id="nav-eq-bars">
-<span class="w-0.5 bg-primaryRose rounded-full eq-bar-1"></span>
-<span class="w-0.5 bg-primaryRose rounded-full eq-bar-2"></span>
-<span class="w-0.5 bg-primaryRose rounded-full eq-bar-3"></span>
-</div>
-</button>
-<!-- Step Counter Badge (01-05) -->
-<div class="flex items-center gap-1 bg-white/85 backdrop-blur-md border border-softPink/60 px-3 py-1.5 rounded-full shadow-lg text-xs font-semibold text-deepRose">
-<span class="text-primaryRose font-bold" id="current-step-display">01</span>
-<span class="opacity-40">/</span>
-<span class="opacity-60">05</span>
-</div>
-</div>
-</header>
-<!-- Global Stepper Progress Bar (Subtle top line) -->
-<div class="fixed top-0 left-0 w-full h-1 bg-softPink/40 z-50">
-<div class="h-full bg-gradient-to-r from-primaryRose to-deepRose transition-all duration-700 ease-out" id="journey-progress-bar" style="width: 20%;"></div>
-</div>
-<!-- Main Viewport Wrapper (Can scale or constrain into a Mobile Frame when toggled) -->
-<div class="w-full min-h-screen transition-all duration-500 flex justify-center items-center py-16 sm:py-20 px-3" id="app-viewport-wrapper">
-<!-- Outer Container (Changes styles when Mobile preview is active) -->
-<main class="w-full max-w-5xl transition-all duration-500 relative z-10" id="app-container">
-<!-- ============================================================== -->
-<!-- PAGE 01: SECRET ENTRANCE                                        -->
-<!-- ============================================================== -->
-<section class="page-view flex flex-col items-center justify-center min-h-[75vh] px-4 text-center" id="page-1">
-<!-- Romantic Arch Gate Visual Aura -->
-<div class="relative w-full max-w-md mx-auto">
-<!-- Ambient Glow Background -->
-<div class="absolute -inset-4 bg-gradient-to-r from-softPink via-primaryRose/30 to-softPink rounded-3xl blur-2xl opacity-60 animate-pulse pointer-events-none"></div>
-<!-- Glass Card -->
-<div class="glass-card relative rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/80 overflow-hidden">
-<!-- Decorative Flower Vines & Hearts Icon Top -->
-<div class="flex justify-center mb-6">
-<div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-softPink to-white shadow-inner flex items-center justify-center border-2 border-primaryRose/30 pulse-glow transition-transform duration-500" id="lock-icon-container">
-<i class="w-9 h-9 text-deepRose transition-transform duration-500" data-lucide="lock-keyhole" id="lock-icon"></i>
-<div class="absolute -top-1 -right-1 text-primaryRose animate-bounce">
-<i class="w-5 h-5 fill-primaryRose" data-lucide="heart"></i>
-</div>
-</div>
-</div>
-<!-- Headings -->
-<span class="inline-block px-3 py-1 mb-2 text-xs font-semibold tracking-wider text-deepRose uppercase bg-softPink/50 rounded-full">
+
+<body
+  class="bg-[#FFF5F7] text-darkPurple font-sans antialiased overflow-x-hidden relative min-h-screen selection:bg-softPink selection:text-deepRose">
+  <!-- Ambient Floating Heart Particles Container -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" id="particles-container"></div>
+  <!-- Audio Element for Custom URLs/Uploads -->
+  <audio id="romantic-audio" loop="" preload="auto"></audio>
+  <!-- Top Floating Controls: Device Preview Toggle + Enhanced Music Player Trigger -->
+
+  <header class="fixed top-4 inset-x-0 mx-auto max-w-6xl px-4 z-40 flex items-center justify-end pointer-events-none">
+
+    <!-- Music and Journey Progress -->
+    <div class="pointer-events-auto flex items-center gap-3">
+
+      <!-- Music Player Button -->
+      <button
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-softPink/60 shadow-lg text-deepRose text-xs font-medium hover:scale-105 active:scale-95 transition-all group"
+        id="music-toggle-btn" onclick="openMusicModal()">
+
+        <div class="relative flex items-center justify-center text-primaryRose" id="music-disc-icon">
+          <i class="w-4 h-4 transition-transform group-hover:scale-110" data-lucide="disc-3"></i>
+        </div>
+
+        <span class="font-medium" id="music-status-text">
+          Play Melody ♡
+        </span>
+
+        <!-- Music Equalizer -->
+        <div class="hidden items-end gap-0.5 h-3.5 ml-0.5" id="nav-eq-bars">
+          <span class="w-0.5 bg-primaryRose rounded-full eq-bar-1"></span>
+          <span class="w-0.5 bg-primaryRose rounded-full eq-bar-2"></span>
+          <span class="w-0.5 bg-primaryRose rounded-full eq-bar-3"></span>
+        </div>
+
+      </button>
+
+      <!-- Page Counter -->
+      <div
+        class="flex items-center gap-1 bg-white/85 backdrop-blur-md border border-softPink/60 px-3 py-1.5 rounded-full shadow-lg text-xs font-semibold text-deepRose">
+
+        <span class="text-primaryRose font-bold" id="current-step-display">01</span>
+
+        <span class="opacity-40">/</span>
+        <span class="opacity-60">05</span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- Global Stepper Progress Bar (Subtle top line) -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-softPink/40 z-50">
+    <div class="h-full bg-gradient-to-r from-primaryRose to-deepRose transition-all duration-700 ease-out"
+      id="journey-progress-bar" style="width: 20%;"></div>
+  </div>
+  <!-- Main Viewport Wrapper (Can scale or constrain into a Mobile Frame when toggled) -->
+  <div class="w-full min-h-screen transition-all duration-500 flex justify-center items-center py-16 sm:py-20 px-3"
+    id="app-viewport-wrapper">
+    <!-- Outer Container (Changes styles when Mobile preview is active) -->
+    <main class="w-full max-w-5xl transition-all duration-500 relative z-10" id="app-container">
+      <!-- ============================================================== -->
+      <!-- PAGE 01: SECRET ENTRANCE                                        -->
+      <!-- ============================================================== -->
+      <section class="page-view flex flex-col items-center justify-center min-h-[75vh] px-4 text-center" id="page-1">
+        <!-- Romantic Arch Gate Visual Aura -->
+        <div class="relative w-full max-w-md mx-auto">
+          <!-- Ambient Glow Background -->
+          <div
+            class="absolute -inset-4 bg-gradient-to-r from-softPink via-primaryRose/30 to-softPink rounded-3xl blur-2xl opacity-60 animate-pulse pointer-events-none">
+          </div>
+          <!-- Glass Card -->
+          <div class="glass-card relative rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/80 overflow-hidden">
+            <!-- Decorative Flower Vines & Hearts Icon Top -->
+            <div class="flex justify-center mb-6">
+              <div
+                class="relative w-20 h-20 rounded-full bg-gradient-to-br from-softPink to-white shadow-inner flex items-center justify-center border-2 border-primaryRose/30 pulse-glow transition-transform duration-500"
+                id="lock-icon-container">
+                <i class="w-9 h-9 text-deepRose transition-transform duration-500" data-lucide="lock-keyhole"
+                  id="lock-icon"></i>
+                <div class="absolute -top-1 -right-1 text-primaryRose animate-bounce">
+                  <i class="w-5 h-5 fill-primaryRose" data-lucide="heart"></i>
+                </div>
+              </div>
+            </div>
+            <!-- Headings -->
+            <span
+              class="inline-block px-3 py-1 mb-2 text-xs font-semibold tracking-wider text-deepRose uppercase bg-softPink/50 rounded-full">
               Private Surprise Portal
             </span>
-<h1 class="text-3xl sm:text-4xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
+            <h1 class="text-3xl sm:text-4xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
               Welcome to the Secret Entrance
             </h1>
-<p class="font-script text-xl sm:text-2xl text-deepRose mb-6">
+            <p class="font-script text-xl sm:text-2xl text-deepRose mb-6">
               Only someone special knows the way to my heart.
             </p>
-<!-- Password Form -->
-<div class="space-y-4 max-w-xs mx-auto" id="password-box">
-<div class="relative">
-<input class="w-full px-5 py-3.5 pr-12 rounded-2xl bg-white/90 border-2 border-softPink focus:border-primaryRose focus:outline-none text-darkPurple font-medium shadow-inner placeholder:text-gray-400 placeholder:font-normal text-sm sm:text-base transition-all" id="secret-password-input" onkeydown="if(event.key==='Enter') verifyPassword()" placeholder="Enter our bond code ♡" type="password"/>
-<button class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-deepRose transition-colors p-1" onclick="togglePasswordVisibility()" title="Show/Hide Password" type="button">
-<i class="w-5 h-5" data-lucide="eye" id="eye-icon"></i>
-</button>
-</div>
-<!-- Passcode Hint -->
-<p class="text-xs text-gray-400 italic">
-                (Hint: Click "Enter ♡" or type <span class="font-semibold text-primaryRose">thirishan</span> or <span class="font-semibold text-primaryRose">love</span>)
+            <!-- Password Form -->
+            <div class="space-y-4 max-w-xs mx-auto" id="password-box">
+              <div class="relative">
+                <input
+                  class="w-full px-5 py-3.5 pr-12 rounded-2xl bg-white/90 border-2 border-softPink focus:border-primaryRose focus:outline-none text-darkPurple font-medium shadow-inner placeholder:text-gray-400 placeholder:font-normal text-sm sm:text-base transition-all"
+                  id="secret-password-input" onkeydown="if(event.key==='Enter') verifyPassword()"
+                  placeholder="Enter our bond code ♡" type="password" />
+                <button
+                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-deepRose transition-colors p-1"
+                  onclick="togglePasswordVisibility()" title="Show/Hide Password" type="button">
+                  <i class="w-5 h-5" data-lucide="eye" id="eye-icon"></i>
+                </button>
+              </div>
+              <!-- Passcode Hint -->
+              <p class="text-xs text-gray-400 italic">
+                (Hint: Click "Enter ♡" or type <span class="font-semibold text-primaryRose">thirishan</span> or <span
+                  class="font-semibold text-primaryRose">love</span>)
               </p>
-<!-- Enter Button -->
-<button class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-base shadow-lg shadow-primaryRose/30 hover:shadow-primaryRose/50 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group" id="enter-btn" onclick="verifyPassword()">
-<span>Enter</span>
-<i class="w-4 h-4 fill-white group-hover:scale-125 transition-transform" data-lucide="heart"></i>
-</button>
-<!-- Feedback message area -->
-<div class="min-h-[28px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all opacity-0" id="password-feedback">
-<span id="feedback-text"></span>
-</div>
-</div>
-<!-- Page Quick Jump (For preview convenience) -->
-<div class="mt-6 pt-4 border-t border-softPink/40 flex items-center justify-center gap-1 text-[11px] text-gray-400">
-<span>Quick Test Navigate:</span>
-<button class="text-primaryRose hover:underline font-semibold ml-1" onclick="goToPage(2)">Page 2</button>•
+              <!-- Enter Button -->
+              <button
+                class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-base shadow-lg shadow-primaryRose/30 hover:shadow-primaryRose/50 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group"
+                id="enter-btn" onclick="verifyPassword()">
+                <span>Enter</span>
+                <i class="w-4 h-4 fill-white group-hover:scale-125 transition-transform" data-lucide="heart"></i>
+              </button>
+              <!-- Feedback message area -->
+              <div
+                class="min-h-[28px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all opacity-0"
+                id="password-feedback">
+                <span id="feedback-text"></span>
+              </div>
+            </div>
+            <!-- Page Quick Jump (For preview convenience) -->
+            <div
+              class="mt-6 pt-4 border-t border-softPink/40 flex items-center justify-center gap-1 text-[11px] text-gray-400">
+              <span>Quick Test Navigate:</span>
+              <button class="text-primaryRose hover:underline font-semibold ml-1" onclick="goToPage(2)">Page 2</button>•
               <button class="text-primaryRose hover:underline font-semibold" onclick="goToPage(3)">Page 3</button>•
               <button class="text-primaryRose hover:underline font-semibold" onclick="goToPage(4)">Page 4</button>•
               <button class="text-primaryRose hover:underline font-semibold" onclick="goToPage(5)">Page 5</button>
-</div>
-</div>
-</div>
-</section>
-<!-- ============================================================== -->
-<!-- PAGE 02: THANK YOU (7 Interactive Gift Boxes)                  -->
-<!-- ============================================================== -->
-<section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-2">
-<!-- Header -->
-<div class="text-center max-w-2xl mx-auto mb-8">
-<div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-softPink/60 text-deepRose text-xs font-semibold mb-3">
-<i class="w-3.5 h-3.5" data-lucide="sparkles"></i>
-<span>Chapter 01 of Love</span>
-</div>
-<h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ============================================================== -->
+      <!-- PAGE 02: THANK YOU (7 Interactive Gift Boxes)                  -->
+      <!-- ============================================================== -->
+      <section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-2">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div
+            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-softPink/60 text-deepRose text-xs font-semibold mb-3">
+            <i class="w-3.5 h-3.5" data-lucide="sparkles"></i>
+            <span>Chapter 01 of Love</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
             Dear Thirishan,
           </h2>
-<h3 class="font-script text-2xl sm:text-3xl text-primaryRose font-semibold mb-3">
+          <h3 class="font-script text-2xl sm:text-3xl text-primaryRose font-semibold mb-3">
             Thank you for everything you've done for me. 🤍
           </h3>
-<p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto">
+          <p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto">
             Open each little gift box to discover something I've always wanted to tell you from the bottom of my heart.
           </p>
-<!-- Counter Tracker -->
-<div class="mt-5 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/80 border border-softPink shadow-sm text-xs sm:text-sm font-medium text-deepRose">
-<span class="flex h-2 w-2 relative">
-<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primaryRose opacity-75"></span>
-<span class="relative inline-flex rounded-full h-2 w-2 bg-primaryRose"></span>
-</span>
-<span id="page2-counter">0 of 7 gifts opened</span>
-</div>
-</div>
-<!-- 7 Gifts Grid (Desktop: 3-4 cols, Mobile: 2 cols) -->
-<div class="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 mb-10">
-<!-- Box 1 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-1" onclick="openGiftModal('thankyou', 1)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">01</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #1</span>
-</div>
-<!-- Box 2 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-2" onclick="openGiftModal('thankyou', 2)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">02</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #2</span>
-</div>
-<!-- Box 3 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-3" onclick="openGiftModal('thankyou', 3)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">03</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #3</span>
-</div>
-<!-- Box 4 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-4" onclick="openGiftModal('thankyou', 4)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">04</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #4</span>
-</div>
-<!-- Box 5 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-5" onclick="openGiftModal('thankyou', 5)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">05</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #5</span>
-</div>
-<!-- Box 6 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40" id="ty-box-6" onclick="openGiftModal('thankyou', 6)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">06</span>
-<span class="text-xs font-semibold text-darkPurple">Gift #6</span>
-</div>
-<!-- Box 7 (Spans 2 cols on mobile center, 1 on desktop) -->
-<div class="col-span-2 sm:col-span-3 md:col-span-1 box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-primaryRose/40 bg-gradient-to-b from-white to-softPink/30" id="ty-box-7" onclick="openGiftModal('thankyou', 7)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-primaryRose to-deepRose shadow-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-white" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-primaryRose text-white font-bold text-xs flex items-center justify-center mb-1">07</span>
-<span class="text-xs font-semibold text-deepRose">Special Gift #7</span>
-</div>
-</div>
-<!-- Navigation Buttons -->
-<div class="flex items-center gap-4">
-<button class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2" onclick="goToPage(1)">
-<i class="w-4 h-4" data-lucide="arrow-left"></i>
-<span>Back</span>
-</button>
-<button class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2" onclick="goToPage(3)">
-<span>Next ♡</span>
-<i class="w-4 h-4" data-lucide="arrow-right"></i>
-</button>
-</div>
-</section>
-<!-- ============================================================== -->
-<!-- PAGE 03: SORRY, THANGAM (6 Interactive Apology Boxes)          -->
-<!-- ============================================================== -->
-<section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-3">
-<!-- Header -->
-<div class="text-center max-w-2xl mx-auto mb-8">
-<div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primaryRose/15 text-deepRose text-xs font-semibold mb-3">
-<i class="w-3.5 h-3.5" data-lucide="heart-crack"></i>
-<span>From A Vulnerable Heart</span>
-</div>
-<h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
+          <!-- Counter Tracker -->
+          <div
+            class="mt-5 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/80 border border-softPink shadow-sm text-xs sm:text-sm font-medium text-deepRose">
+            <span class="flex h-2 w-2 relative">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primaryRose opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-primaryRose"></span>
+            </span>
+            <span id="page2-counter">0 of 7 gifts opened</span>
+          </div>
+        </div>
+        <!-- 7 Gifts Grid (Desktop: 3-4 cols, Mobile: 2 cols) -->
+        <div class="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 mb-10">
+          <!-- Box 1 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-1" onclick="openGiftModal('thankyou', 1)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">01</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #1</span>
+          </div>
+          <!-- Box 2 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-2" onclick="openGiftModal('thankyou', 2)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">02</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #2</span>
+          </div>
+          <!-- Box 3 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-3" onclick="openGiftModal('thankyou', 3)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">03</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #3</span>
+          </div>
+          <!-- Box 4 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-4" onclick="openGiftModal('thankyou', 4)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">04</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #4</span>
+          </div>
+          <!-- Box 5 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-5" onclick="openGiftModal('thankyou', 5)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">05</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #5</span>
+          </div>
+          <!-- Box 6 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-transparent hover:border-primaryRose/40"
+            id="ty-box-6" onclick="openGiftModal('thankyou', 6)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="gift"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose/15 text-deepRose font-bold text-xs flex items-center justify-center mb-1">06</span>
+            <span class="text-xs font-semibold text-darkPurple">Gift #6</span>
+          </div>
+          <!-- Box 7 (Spans 2 cols on mobile center, 1 on desktop) -->
+          <div
+            class="col-span-2 sm:col-span-3 md:col-span-1 box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border-2 border-primaryRose/40 bg-gradient-to-b from-white to-softPink/30"
+            id="ty-box-7" onclick="openGiftModal('thankyou', 7)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-softPink text-deepRose" data-lucide="check-circle-2"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-primaryRose to-deepRose shadow-lg flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-white" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-primaryRose text-white font-bold text-xs flex items-center justify-center mb-1">07</span>
+            <span class="text-xs font-semibold text-deepRose">Special Gift #7</span>
+          </div>
+        </div>
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-4">
+          <button
+            class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2"
+            onclick="goToPage(1)">
+            <i class="w-4 h-4" data-lucide="arrow-left"></i>
+            <span>Back</span>
+          </button>
+          <button
+            class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+            onclick="goToPage(3)">
+            <span>Next ♡</span>
+            <i class="w-4 h-4" data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </section>
+      <!-- ============================================================== -->
+      <!-- PAGE 03: SORRY, THANGAM (6 Interactive Apology Boxes)          -->
+      <!-- ============================================================== -->
+      <section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-3">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div
+            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primaryRose/15 text-deepRose text-xs font-semibold mb-3">
+            <i class="w-3.5 h-3.5" data-lucide="heart-crack"></i>
+            <span>From A Vulnerable Heart</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
             Hey Thangam,
           </h2>
-<h3 class="font-script text-2xl sm:text-3xl text-deepRose font-semibold mb-3">
+          <h3 class="font-script text-2xl sm:text-3xl text-deepRose font-semibold mb-3">
             Sorry, Sorry, Sorry. 🥺
           </h3>
-<p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto">
+          <p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto">
             There are a few things my heart wants to tell you. Tap on each box to read what I keep deepest inside.
           </p>
-<!-- Counter Tracker -->
-<div class="mt-5 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/80 border border-softPink shadow-sm text-xs sm:text-sm font-medium text-deepRose">
-<i class="w-3.5 h-3.5 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-<span id="page3-counter">0 of 6 apologies read</span>
-</div>
-</div>
-<!-- 6 Apology Gift Boxes Grid (Desktop: 3 cols, Mobile: 2 cols) -->
-<div class="w-full max-w-3xl grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-10">
-<!-- Apology Box 1 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-1" onclick="openGiftModal('sorry', 1)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">01</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #1</span>
-</div>
-<!-- Apology Box 2 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-2" onclick="openGiftModal('sorry', 2)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">02</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #2</span>
-</div>
-<!-- Apology Box 3 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-3" onclick="openGiftModal('sorry', 3)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">03</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #3</span>
-</div>
-<!-- Apology Box 4 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-4" onclick="openGiftModal('sorry', 4)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">04</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #4</span>
-</div>
-<!-- Apology Box 5 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-5" onclick="openGiftModal('sorry', 5)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">05</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #5</span>
-</div>
-<!-- Apology Box 6 -->
-<div class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50" id="sorry-box-6" onclick="openGiftModal('sorry', 6)">
-<div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
-<i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
-</div>
-<div class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-<i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
-</div>
-<span class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">06</span>
-<span class="text-xs font-semibold text-darkPurple">Apology #6</span>
-</div>
-</div>
-<!-- Navigation Buttons -->
-<div class="flex items-center gap-4">
-<button class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2" onclick="goToPage(2)">
-<i class="w-4 h-4" data-lucide="arrow-left"></i>
-<span>Back</span>
-</button>
-<button class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2" onclick="goToPage(4)">
-<span>Our Memories ♡</span>
-<i class="w-4 h-4" data-lucide="arrow-right"></i>
-</button>
-</div>
-</section>
-<!-- ============================================================== -->
-<!-- PAGE 04: OUR BEAUTIFUL MEMORIES (Interactive Polaroid Gallery) -->
-<!-- ============================================================== -->
-<section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-4">
-<!-- Header -->
-<div class="text-center max-w-2xl mx-auto mb-6">
-<div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-softPink/60 text-deepRose text-xs font-semibold mb-3">
-<i class="w-3.5 h-3.5" data-lucide="camera"></i>
-<span>Digital Scrapbook</span>
-</div>
-<h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
+          <!-- Counter Tracker -->
+          <div
+            class="mt-5 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/80 border border-softPink shadow-sm text-xs sm:text-sm font-medium text-deepRose">
+            <i class="w-3.5 h-3.5 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            <span id="page3-counter">0 of 6 apologies read</span>
+          </div>
+        </div>
+        <!-- 6 Apology Gift Boxes Grid (Desktop: 3 cols, Mobile: 2 cols) -->
+        <div class="w-full max-w-3xl grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-10">
+          <!-- Apology Box 1 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-1" onclick="openGiftModal('sorry', 1)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">01</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #1</span>
+          </div>
+          <!-- Apology Box 2 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-2" onclick="openGiftModal('sorry', 2)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">02</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #2</span>
+          </div>
+          <!-- Apology Box 3 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-3" onclick="openGiftModal('sorry', 3)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">03</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #3</span>
+          </div>
+          <!-- Apology Box 4 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-4" onclick="openGiftModal('sorry', 4)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">04</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #4</span>
+          </div>
+          <!-- Apology Box 5 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-5" onclick="openGiftModal('sorry', 5)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">05</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #5</span>
+          </div>
+          <!-- Apology Box 6 -->
+          <div
+            class="box-hover cursor-pointer glass-card rounded-2xl p-5 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative group border border-softPink/60 hover:border-primaryRose/50"
+            id="sorry-box-6" onclick="openGiftModal('sorry', 6)">
+            <div class="status-badge absolute top-2 right-2 text-primaryRose opacity-0 transition-opacity">
+              <i class="w-4 h-4 fill-primaryRose text-primaryRose" data-lucide="heart"></i>
+            </div>
+            <div
+              class="gift-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-tr from-softPink to-white shadow-md flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <i class="w-8 h-8 text-primaryRose" data-lucide="heart-handshake"></i>
+            </div>
+            <span
+              class="w-7 h-7 rounded-full bg-softPink text-deepRose font-bold text-xs flex items-center justify-center mb-1">06</span>
+            <span class="text-xs font-semibold text-darkPurple">Apology #6</span>
+          </div>
+        </div>
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-4">
+          <button
+            class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2"
+            onclick="goToPage(2)">
+            <i class="w-4 h-4" data-lucide="arrow-left"></i>
+            <span>Back</span>
+          </button>
+          <button
+            class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+            onclick="goToPage(4)">
+            <span>Our Memories ♡</span>
+            <i class="w-4 h-4" data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </section>
+      <!-- ============================================================== -->
+      <!-- PAGE 04: OUR BEAUTIFUL MEMORIES (Interactive Polaroid Gallery) -->
+      <!-- ============================================================== -->
+      <section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4" id="page-4">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <div
+            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-softPink/60 text-deepRose text-xs font-semibold mb-3">
+            <i class="w-3.5 h-3.5" data-lucide="camera"></i>
+            <span>Digital Scrapbook</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
             Our Beautiful Memories ♡
           </h2>
-<p class="font-script text-xl sm:text-2xl text-deepRose">
+          <p class="font-script text-xl sm:text-2xl text-deepRose">
             "Some moments may pass, but the memories stay in my heart forever."
           </p>
-</div>
-<!-- Main Showcase Polaroid Stage -->
-<div class="relative w-full max-w-md mx-auto my-4 flex flex-col items-center">
-<!-- Background decorative stacked cards effect -->
-<div class="absolute inset-0 bg-white/40 rounded-xl transform -rotate-3 scale-95 pointer-events-none"></div>
-<div class="absolute inset-0 bg-white/60 rounded-xl transform rotate-2 scale-98 pointer-events-none"></div>
-<!-- Featured Active Polaroid -->
-<div class="polaroid w-full rounded-2xl relative z-10 transition-all duration-500 cursor-pointer" onclick="openPhotoPreview()">
-<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 shadow-inner group">
-<img alt="Memory photo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" id="gallery-main-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXY7Bqoj9RJyzVCL7GzAmeoIe0TG-xsjH2fXZSWvDR4Gijw1KHtQx7eb9G7kkuJlXYfXvJanNQNZusxW6jD79P26HP97eADo4ZWO95bAuXofwQLC97V5b500hhfGGEmZnT9rRYZCs534sXoAzRTW2YiIwdrHwDNp-aufFLVm9KB7hZnumORkGRsX0M1jIuhAu_IPU_9Y342B7w0XN6r5VKKXA3-t02TjwKRnCPvg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-<span class="text-white text-xs font-medium flex items-center gap-1">
-<i class="w-3.5 h-3.5" data-lucide="maximize-2"></i> Click to view full image
+        </div>
+        <!-- Main Showcase Polaroid Stage -->
+        <div class="relative w-full max-w-md mx-auto my-4 flex flex-col items-center">
+          <!-- Background decorative stacked cards effect -->
+          <div class="absolute inset-0 bg-white/40 rounded-xl transform -rotate-3 scale-95 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-white/60 rounded-xl transform rotate-2 scale-98 pointer-events-none"></div>
+          <!-- Featured Active Polaroid -->
+          <div class="polaroid w-full rounded-2xl relative z-10 transition-all duration-500 cursor-pointer"
+            onclick="openPhotoPreview()">
+            <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 shadow-inner group">
+              <img alt="Memory photo"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                id="gallery-main-img"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXY7Bqoj9RJyzVCL7GzAmeoIe0TG-xsjH2fXZSWvDR4Gijw1KHtQx7eb9G7kkuJlXYfXvJanNQNZusxW6jD79P26HP97eADo4ZWO95bAuXofwQLC97V5b500hhfGGEmZnT9rRYZCs534sXoAzRTW2YiIwdrHwDNp-aufFLVm9KB7hZnumORkGRsX0M1jIuhAu_IPU_9Y342B7w0XN6r5VKKXA3-t02TjwKRnCPvg" />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-medium flex items-center gap-1">
+                  <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i> Click to view full image
                 </span>
-</div>
-</div>
-<div class="mt-4 flex items-center justify-between px-1">
-<div>
-<h4 class="font-script text-2xl font-bold text-darkPurple" id="gallery-main-caption">The day our hearts aligned</h4>
-<p class="text-xs text-gray-400 font-sans" id="gallery-main-date">Sunset walk by the coast</p>
-</div>
-<div class="text-primaryRose">
-<i class="w-5 h-5 fill-primaryRose" data-lucide="heart"></i>
-</div>
-</div>
-</div>
-<!-- Carousel Controls -->
-<div class="flex items-center gap-4 mt-6">
-<button class="w-11 h-11 rounded-full bg-white/90 shadow-md border border-softPink text-deepRose hover:scale-110 active:scale-90 transition-all flex items-center justify-center" onclick="prevPhoto()">
-<i class="w-5 h-5" data-lucide="chevron-left"></i>
-</button>
-<div class="flex items-center gap-2" id="gallery-dots">
-<button class="w-2.5 h-2.5 rounded-full bg-primaryRose transition-all" onclick="setPhoto(0)"></button>
-<button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(1)"></button>
-<button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(2)"></button>
-<button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(3)"></button>
-</div>
-<button class="w-11 h-11 rounded-full bg-white/90 shadow-md border border-softPink text-deepRose hover:scale-110 active:scale-90 transition-all flex items-center justify-center" onclick="nextPhoto()">
-<i class="w-5 h-5" data-lucide="chevron-right"></i>
-</button>
-</div>
-</div>
-<!-- Thumbnails Strip -->
-<div class="flex items-center justify-center gap-3 my-4 overflow-x-auto py-2 max-w-full">
-<div class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0" onclick="setPhoto(0)">
-<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMyvuqm-Ne_-oab0-omTMYTYgfbF1FS4VJDGXf-BUUO8ceVLGKVZ6G8YoHmkn1Ol5pjLsEVzEOlnpA0U5KqZXpVikPBmxpUCYTWO0wePc7VVsPOvYf4Bt5olEa2OokZZgWS0tgh2YeINBXk21D4EXvwNz1IRmi2w5bCbVGRGOl8fsoXTAWhN4siMa4L4Wza3QEu0pi-MCFnYbFo97-bEZtPVSybj-NOt2RVaiKZA"/>
-</div>
-<div class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0" onclick="setPhoto(1)">
-<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOZaFp3pAbi7lhHJiTZDL8bKgyIpirD46_77-0BONpvV6ZQpwMvkMWA2WKMhu_Zve5rKUy2vPUo3jFJDKgvpyhmbS-SyeQXQsPJE9fbW7GvHT3eG4sHncObYKdSAPVqM6hGpSE2yGeLQ-jXPYNC6BCKzZcoPZhPjE2kaBzQ9OsWsrAVOeG_LnPp1HG2bMwIa6RL8k1UXXL6oFezFROCxR55q7Hm99dh9ImVnPG-A"/>
-</div>
-<div class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0" onclick="setPhoto(2)">
-<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ZVvdUyfa9V2tB6WluSqakGQcgs4MNJHNanCS8wzcTca1EcVGF8NU_ztIGC-z269iiyd7VoYe349pgcExWbwcloEtEvzqJH3P4zwFrqvEMpIfES1xJODrlZApNNG-9kLd2OP0aYOcsWuJ4KLiT6answxc2G3RN2bT92kjCNXg8r_IJLmhPdI0bI4AgJgPjjhF8G5klT2az2rkWVfj4eYa-mTTIPsJ4Vy3Zj7ufw"/>
-</div>
-<div class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0" onclick="setPhoto(3)">
-<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTGKLnJBW9zX3rFeHUJQL0mPkuyJpnZDbkFA8VI4CvB9IUmJ-aiGYQfM8iMEn_ixn4W3LbA9Gn_IM2PBT6fVO2b3BE1QwFMU712TIgmwhMT5uJ3NwmBKhnY6WKeQbWtltG6Rv6llEBTI0-rnCAJux5kexyBW-4PF9IjfXq7cAXAZ2A6CpymYlidphTPpr2Yg-34wVUxorNy9kigC61rupd8dj07oC2sStLqrdNOQ"/>
-</div>
-</div>
-<!-- Navigation Buttons -->
-<div class="flex items-center gap-4 mt-6">
-<button class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2" onclick="goToPage(3)">
-<i class="w-4 h-4" data-lucide="arrow-left"></i>
-<span>Back</span>
-</button>
-<button class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2" onclick="goToPage(5)">
-<span>One Last Surprise ♡</span>
-<i class="w-4 h-4" data-lucide="sparkles"></i>
-</button>
-</div>
-</section>
-<!-- ============================================================== -->
-<!-- PAGE 05: HAPPY BIRTHDAY (Final Celebration Surprise)          -->
-<!-- ============================================================== -->
-<section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4 text-center" id="page-5">
-<!-- Ambient Glow Backing -->
-<div class="relative w-full max-w-2xl mx-auto">
-<!-- Heading -->
-<div class="mb-6">
-<div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primaryRose/15 text-deepRose text-xs sm:text-sm font-semibold mb-3">
-<i class="w-4 h-4 text-primaryRose" data-lucide="party-popper"></i>
-<span>The Grand Finale Surprise</span>
-</div>
-<h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between px-1">
+              <div>
+                <h4 class="font-script text-2xl font-bold text-darkPurple" id="gallery-main-caption">The day our hearts
+                  aligned</h4>
+                <p class="text-xs text-gray-400 font-sans" id="gallery-main-date">Sunset walk by the coast</p>
+              </div>
+              <div class="text-primaryRose">
+                <i class="w-5 h-5 fill-primaryRose" data-lucide="heart"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Carousel Controls -->
+          <div class="flex items-center gap-4 mt-6">
+            <button
+              class="w-11 h-11 rounded-full bg-white/90 shadow-md border border-softPink text-deepRose hover:scale-110 active:scale-90 transition-all flex items-center justify-center"
+              onclick="prevPhoto()">
+              <i class="w-5 h-5" data-lucide="chevron-left"></i>
+            </button>
+            <div class="flex items-center gap-2" id="gallery-dots">
+              <button class="w-2.5 h-2.5 rounded-full bg-primaryRose transition-all" onclick="setPhoto(0)"></button>
+              <button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(1)"></button>
+              <button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(2)"></button>
+              <button class="w-2.5 h-2.5 rounded-full bg-softPink transition-all" onclick="setPhoto(3)"></button>
+            </div>
+            <button
+              class="w-11 h-11 rounded-full bg-white/90 shadow-md border border-softPink text-deepRose hover:scale-110 active:scale-90 transition-all flex items-center justify-center"
+              onclick="nextPhoto()">
+              <i class="w-5 h-5" data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Thumbnails Strip -->
+        <div class="flex items-center justify-center gap-3 my-4 overflow-x-auto py-2 max-w-full">
+          <div
+            class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0"
+            onclick="setPhoto(0)">
+            <img class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMyvuqm-Ne_-oab0-omTMYTYgfbF1FS4VJDGXf-BUUO8ceVLGKVZ6G8YoHmkn1Ol5pjLsEVzEOlnpA0U5KqZXpVikPBmxpUCYTWO0wePc7VVsPOvYf4Bt5olEa2OokZZgWS0tgh2YeINBXk21D4EXvwNz1IRmi2w5bCbVGRGOl8fsoXTAWhN4siMa4L4Wza3QEu0pi-MCFnYbFo97-bEZtPVSybj-NOt2RVaiKZA" />
+          </div>
+          <div
+            class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0"
+            onclick="setPhoto(1)">
+            <img class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOZaFp3pAbi7lhHJiTZDL8bKgyIpirD46_77-0BONpvV6ZQpwMvkMWA2WKMhu_Zve5rKUy2vPUo3jFJDKgvpyhmbS-SyeQXQsPJE9fbW7GvHT3eG4sHncObYKdSAPVqM6hGpSE2yGeLQ-jXPYNC6BCKzZcoPZhPjE2kaBzQ9OsWsrAVOeG_LnPp1HG2bMwIa6RL8k1UXXL6oFezFROCxR55q7Hm99dh9ImVnPG-A" />
+          </div>
+          <div
+            class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0"
+            onclick="setPhoto(2)">
+            <img class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ZVvdUyfa9V2tB6WluSqakGQcgs4MNJHNanCS8wzcTca1EcVGF8NU_ztIGC-z269iiyd7VoYe349pgcExWbwcloEtEvzqJH3P4zwFrqvEMpIfES1xJODrlZApNNG-9kLd2OP0aYOcsWuJ4KLiT6answxc2G3RN2bT92kjCNXg8r_IJLmhPdI0bI4AgJgPjjhF8G5klT2az2rkWVfj4eYa-mTTIPsJ4Vy3Zj7ufw" />
+          </div>
+          <div
+            class="photo-thumb cursor-pointer w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-primaryRose shadow-sm hover:scale-105 transition-all flex-shrink-0"
+            onclick="setPhoto(3)">
+            <img class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTGKLnJBW9zX3rFeHUJQL0mPkuyJpnZDbkFA8VI4CvB9IUmJ-aiGYQfM8iMEn_ixn4W3LbA9Gn_IM2PBT6fVO2b3BE1QwFMU712TIgmwhMT5uJ3NwmBKhnY6WKeQbWtltG6Rv6llEBTI0-rnCAJux5kexyBW-4PF9IjfXq7cAXAZ2A6CpymYlidphTPpr2Yg-34wVUxorNy9kigC61rupd8dj07oC2sStLqrdNOQ" />
+          </div>
+        </div>
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-4 mt-6">
+          <button
+            class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2"
+            onclick="goToPage(3)">
+            <i class="w-4 h-4" data-lucide="arrow-left"></i>
+            <span>Back</span>
+          </button>
+          <button
+            class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+            onclick="goToPage(5)">
+            <span>One Last Surprise ♡</span>
+            <i class="w-4 h-4" data-lucide="sparkles"></i>
+          </button>
+        </div>
+      </section>
+      <!-- ============================================================== -->
+      <!-- PAGE 05: HAPPY BIRTHDAY (Final Celebration Surprise)          -->
+      <!-- ============================================================== -->
+      <section class="page-view hidden flex-col items-center min-h-[75vh] px-4 py-4 text-center" id="page-5">
+        <!-- Ambient Glow Backing -->
+        <div class="relative w-full max-w-2xl mx-auto">
+          <!-- Heading -->
+          <div class="mb-6">
+            <div
+              class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primaryRose/15 text-deepRose text-xs sm:text-sm font-semibold mb-3">
+              <i class="w-4 h-4 text-primaryRose" data-lucide="party-popper"></i>
+              <span>The Grand Finale Surprise</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-serif font-bold text-darkPurple mb-2 tracking-tight">
               Happy Birthday, Thirishan! ❤️
             </h2>
-<p class="font-script text-2xl sm:text-3xl text-primaryRose">
+            <p class="font-script text-2xl sm:text-3xl text-primaryRose">
               Today is all about celebrating the beautiful person you are.
             </p>
-</div>
-<!-- Interactive 3D/CSS Birthday Cake Element with Glowing Candles -->
-<div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 border border-white/80 shadow-2xl relative overflow-hidden">
-<div class="relative flex flex-col items-center justify-center py-6">
-<!-- Candle Flames & Cake Illustration -->
-<div class="relative w-64 h-52 sm:h-56 flex flex-col items-center justify-end mb-4">
-<!-- Glowing heart aura behind cake -->
-<div class="absolute -top-6 w-44 h-44 bg-softPink/60 rounded-full blur-2xl pointer-events-none"></div>
-<!-- 3 Floating Glowing Candles with Flickering Flames -->
-<div class="flex items-end justify-center gap-6 mb-2 relative z-20">
-<!-- Candle 1 -->
-<div class="candle-wrapper flex flex-col items-center">
-<div class="flame flickering-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_12px_#ff9800] -mb-1" id="flame-1"></div>
-<div class="w-1.5 h-3 bg-gray-700 rounded-t-sm"></div>
-<div class="w-3.5 h-10 bg-gradient-to-b from-rose-200 to-primaryRose rounded-sm border border-white/50 shadow-sm"></div>
-</div>
-<!-- Candle 2 (Center taller) -->
-<div class="candle-wrapper flex flex-col items-center">
-<div class="flame flickering-flame w-5 h-7 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_16px_#ff9800] -mb-1" id="flame-2"></div>
-<div class="w-1.5 h-3.5 bg-gray-700 rounded-t-sm"></div>
-<div class="w-4 h-14 bg-gradient-to-b from-amber-100 to-rose-300 rounded-sm border border-white/50 shadow-sm"></div>
-</div>
-<!-- Candle 3 -->
-<div class="candle-wrapper flex flex-col items-center">
-<div class="flame flickering-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_12px_#ff9800] -mb-1" id="flame-3"></div>
-<div class="w-1.5 h-3 bg-gray-700 rounded-t-sm"></div>
-<div class="w-3.5 h-10 bg-gradient-to-b from-rose-200 to-primaryRose rounded-sm border border-white/50 shadow-sm"></div>
-</div>
-</div>
-<!-- Cake Top Tier -->
-<div class="w-36 h-12 bg-gradient-to-r from-softPink via-white to-softPink rounded-t-2xl shadow-md border-t-2 border-white relative z-10 flex items-center justify-around px-2">
-<div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
-<div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
-<div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
-<div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
-</div>
-<!-- Cake Bottom Tier -->
-<div class="w-52 h-16 bg-gradient-to-r from-rose-200 via-softPink to-rose-200 rounded-t-xl shadow-lg border-t-2 border-white relative z-10 flex items-center justify-around px-4">
-<span class="font-script text-deepRose font-bold text-lg select-none">Thirishan</span>
-</div>
-<!-- Cake Plate -->
-<div class="w-60 h-3 bg-gradient-to-r from-gray-200 via-white to-gray-200 rounded-full shadow-lg relative z-0"></div>
-</div>
-<!-- Blow Candles Action Button -->
-<button class="mt-2 px-6 py-2.5 rounded-full bg-white/90 hover:bg-white text-deepRose font-semibold text-sm border-2 border-primaryRose shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2" id="blow-candles-btn" onclick="blowCandles()">
-<i class="w-4 h-4" data-lucide="wind"></i>
-<span id="blow-btn-text">Make a Wish &amp; Blow Candles 🎂</span>
-</button>
-</div>
-<hr class="border-softPink/60 my-6"/>
-<!-- Interactive Envelope with Birthday Letter -->
-<div class="flex flex-col items-center">
-<span class="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">Personal Birthday Letter</span>
-<div class="cursor-pointer group relative w-full max-w-sm p-4 bg-gradient-to-r from-softPink/40 via-white to-softPink/40 rounded-2xl border-2 border-dashed border-primaryRose/50 hover:border-primaryRose transition-all duration-300 hover:shadow-lg flex items-center gap-4 text-left" onclick="openLetterModal()">
-<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primaryRose to-deepRose flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-<i class="w-6 h-6" data-lucide="mail-heart"></i>
-</div>
-<div>
-<h4 class="font-serif font-bold text-darkPurple text-base">To My Special Person</h4>
-<p class="text-xs text-gray-500">Tap here to unfold the heartfelt letter ♡</p>
-</div>
-<div class="ml-auto text-primaryRose">
-<i class="w-5 h-5 group-hover:translate-x-1 transition-transform" data-lucide="chevron-right"></i>
-</div>
-</div>
-</div>
-</div>
-<!-- Bottom Journey Completion Controls -->
-<div class="flex flex-wrap items-center justify-center gap-4 pb-8">
-<button class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2" onclick="goToPage(4)">
-<i class="w-4 h-4" data-lucide="arrow-left"></i>
-<span>Back to Memories</span>
-</button>
-<button class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2" onclick="goToPage(1)">
-<i class="w-4 h-4" data-lucide="rotate-ccw"></i>
-<span>Relive Our Journey ♡</span>
-</button>
-</div>
-</div>
-</section>
-</main>
-</div>
-<!-- ============================================================== -->
-<!-- MODAL: GLASSMORPHIC ROMANTIC MUSIC PLAYER & SOUNDTRACK STUDIO   -->
-<!-- ============================================================== -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-darkPurple/60 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" id="music-modal">
-<div class="glass-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/90 transform scale-95 transition-all duration-300 overflow-hidden" onclick="event.stopPropagation()">
-<!-- Subtle decorative blurred orb -->
-<div class="absolute -top-12 -right-12 w-40 h-40 bg-softPink rounded-full blur-3xl opacity-70 pointer-events-none"></div>
-<div class="absolute -bottom-10 -left-10 w-36 h-36 bg-primaryRose/20 rounded-full blur-2xl pointer-events-none"></div>
-<!-- Close button -->
-<button class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors z-10" onclick="closeMusicModal()">
-<i class="w-4 h-4" data-lucide="x"></i>
-</button>
-<!-- Header -->
-<div class="flex items-center gap-2.5 mb-5 relative z-10">
-<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primaryRose to-deepRose text-white flex items-center justify-center shadow-md">
-<i class="w-5 h-5" data-lucide="music-2"></i>
-</div>
-<div>
-<h3 class="text-xl sm:text-2xl font-serif font-bold text-darkPurple leading-none">Our Melody Studio</h3>
-<p class="text-xs text-primaryRose font-medium mt-0.5">Customize the love soundtrack for Thirishan</p>
-</div>
-</div>
-<!-- Now Playing Glassmorphic Player Card -->
-<div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-softPink/70 shadow-sm mb-5 relative z-10">
-<div class="flex items-center gap-4">
-<!-- Animated Vinyl Disc -->
-<div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center rounded-full bg-gradient-to-tr from-[#1b1220] via-[#382033] to-[#120817] shadow-xl border-2 border-white/80" id="modal-vinyl-disc">
-<!-- Vinyl Grooves -->
-<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/10 flex items-center justify-center">
-<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-primaryRose to-deepRose flex items-center justify-center border-2 border-white/40">
-<i class="w-3.5 h-3.5 text-white fill-white" data-lucide="heart"></i>
-</div>
-</div>
-</div>
-<!-- Track Information & Equalizer -->
-<div class="flex-1 min-w-0">
-<div class="flex items-center gap-2 mb-1">
-<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-softPink text-deepRose uppercase tracking-wider">Now Playing</span>
-<div class="flex items-end gap-0.5 h-3 ml-auto" id="modal-eq-wave">
-<span class="w-1 bg-primaryRose rounded-full eq-bar-1"></span>
-<span class="w-1 bg-primaryRose rounded-full eq-bar-2"></span>
-<span class="w-1 bg-primaryRose rounded-full eq-bar-3"></span>
-<span class="w-1 bg-primaryRose rounded-full eq-bar-4"></span>
-<span class="w-1 bg-primaryRose rounded-full eq-bar-5"></span>
-</div>
-</div>
-<h4 class="font-serif font-bold text-darkPurple text-base sm:text-lg truncate" id="player-track-name">Romantic Piano Romance</h4>
-<p class="text-xs text-gray-500 font-sans truncate" id="player-track-sub">Synthesized Pure Piano Acoustic</p>
-<!-- Time & Track Progress Indicator -->
-<div class="mt-2.5 flex items-center justify-between text-[11px] text-gray-400">
-<span id="player-time-current">0:00</span>
-<span class="text-primaryRose font-medium" id="audio-type-badge">Acoustic Audio</span>
-<span id="player-time-total">Looping ∞</span>
-</div>
-<div class="w-full bg-softPink/60 rounded-full h-1.5 mt-1 overflow-hidden">
-<div class="bg-gradient-to-r from-primaryRose to-deepRose h-full rounded-full transition-all duration-300" id="player-progress-bar" style="width: 45%;"></div>
-</div>
-</div>
-</div>
-<!-- Player Controls Bar -->
-<div class="mt-4 pt-3 border-t border-softPink/40 flex items-center justify-between gap-3">
-<!-- Play/Pause Main Button -->
-<button class="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition-all" onclick="togglePlayPauseFromModal()">
-<i class="w-4 h-4 fill-white" data-lucide="play" id="modal-play-icon"></i>
-<span id="modal-play-btn-text">Play</span>
-</button>
-<!-- Volume Control -->
-<div class="flex items-center gap-2 flex-1 max-w-[200px]">
-<button class="text-gray-400 hover:text-deepRose transition-colors" onclick="toggleMute()" title="Mute/Unmute">
-<i class="w-4 h-4" data-lucide="volume-2" id="volume-icon"></i>
-</button>
-<input class="w-full cursor-pointer accent-primaryRose" id="volume-slider" max="1" min="0" oninput="changeVolume(this.value)" step="0.05" type="range" value="0.75"/>
-<span class="text-[11px] text-gray-500 font-semibold w-7 text-right" id="volume-value-text">75%</span>
-</div>
-</div>
-</div>
-<!-- Track Selection Tabs -->
-<div class="space-y-4 relative z-10">
-<div>
-<label class="block text-xs font-semibold text-darkPurple uppercase tracking-wider mb-2">
-Choose Romantic Soundscapes:
-</label>
-<!-- 4 Romantic Presets -->
-<div class="grid grid-cols-2 gap-2" id="track-presets-grid">
-<!-- Preset 1 -->
-<button class="preset-card text-left p-2.5 rounded-xl border-2 border-primaryRose bg-white shadow-sm flex items-center gap-2.5 transition-all group" onclick="selectPresetTrack('piano')">
-<div class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
-<i class="w-4 h-4" data-lucide="sparkle"></i>
-</div>
-<div class="min-w-0 flex-1">
-<div class="text-xs font-bold text-darkPurple truncate">Piano Romance</div>
-<div class="text-[10px] text-gray-400 truncate">Synthesized Acoustic</div>
-</div>
-</button>
-<!-- Preset 2 -->
-<button class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group" onclick="selectPresetTrack('ballad')">
-<div class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
-<i class="w-4 h-4" data-lucide="heart"></i>
-</div>
-<div class="min-w-0 flex-1">
-<div class="text-xs font-bold text-darkPurple truncate">Love Ballad</div>
-<div class="text-[10px] text-gray-400 truncate">Warm Melodic Chords</div>
-</div>
-</button>
-<!-- Preset 3 -->
-<button class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group" onclick="selectPresetTrack('sunset')">
-<div class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
-<i class="w-4 h-4" data-lucide="sunset"></i>
-</div>
-<div class="min-w-0 flex-1">
-<div class="text-xs font-bold text-darkPurple truncate">Sunset Strings</div>
-<div class="text-[10px] text-gray-400 truncate">Dreamy Ambient Synth</div>
-</div>
-</button>
-<!-- Preset 4 -->
-<button class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group" onclick="selectPresetTrack('lofi')">
-<div class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
-<i class="w-4 h-4" data-lucide="moon-star"></i>
-</div>
-<div class="min-w-0 flex-1">
-<div class="text-xs font-bold text-darkPurple truncate">Soft Lofi Melody</div>
-<div class="text-[10px] text-gray-400 truncate">Relaxing Heartbeats</div>
-</div>
-</button>
-</div>
-</div>
-<!-- Upload or Link Our Special Song -->
-<div class="bg-softPink/30 rounded-2xl p-3 border border-softPink/60">
-<span class="block text-xs font-semibold text-deepRose mb-1.5 flex items-center gap-1.5">
-<i class="w-3.5 h-3.5" data-lucide="link-2"></i>
-<span>Link or Upload Our Song (MP3)</span>
-</span>
-<div class="flex gap-2">
-<input class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-white border border-softPink focus:border-primaryRose focus:outline-none placeholder:text-gray-400" id="custom-audio-url" placeholder="Paste direct MP3 URL here..." type="url"/>
-<button class="px-3 py-1.5 rounded-xl bg-white border border-primaryRose text-primaryRose hover:bg-primaryRose hover:text-white text-xs font-medium transition-all" onclick="applyCustomAudioUrl()">
-Apply
-</button>
-</div>
-<div class="mt-2 flex items-center justify-between text-[11px] text-gray-500">
-<span>Or choose local file:</span>
-<label class="cursor-pointer text-primaryRose hover:underline font-semibold flex items-center gap-1">
-<i class="w-3 h-3" data-lucide="upload"></i>
-<span>Select File</span>
-<input accept="audio/*" class="hidden" id="custom-audio-file" onchange="handleAudioFileUpload(event)" type="file"/>
-</label>
-</div>
-</div>
-</div>
-<!-- Save as Soundtrack Button -->
-<div class="mt-5 pt-3 border-t border-softPink/40 flex items-center justify-between relative z-10">
-<div class="flex items-center gap-1 text-[11px] text-gray-400">
-<i class="w-3.5 h-3.5 text-primaryRose" data-lucide="check"></i>
-<span id="soundtrack-save-hint">Auto-saves to browser memory</span>
-</div>
-<button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-xs sm:text-sm shadow-lg hover:shadow-primaryRose/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2" onclick="saveAsOurSoundtrack()">
-<i class="w-4 h-4 fill-white" data-lucide="heart"></i>
-<span>Set as Our Soundtrack ♡</span>
-</button>
-</div>
-</div>
-</div>
-<!-- ============================================================== -->
-<!-- MODAL: GIFT & APOLOGY CARD POPUP                               -->
-<!-- ============================================================== -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="message-modal">
-<div class="glass-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white transform scale-95 transition-transform duration-300">
-<!-- Close button -->
-<button class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors" onclick="closeModal()">
-<i class="w-4 h-4" data-lucide="x"></i>
-</button>
-<!-- Modal Badge -->
-<div class="flex items-center gap-2 mb-4">
-<span class="px-3 py-1 rounded-full text-xs font-semibold bg-softPink text-deepRose" id="modal-category-badge">
+          </div>
+          <!-- Interactive 3D/CSS Birthday Cake Element with Glowing Candles -->
+          <div
+            class="glass-card rounded-3xl p-6 sm:p-8 mb-8 border border-white/80 shadow-2xl relative overflow-hidden">
+            <div class="relative flex flex-col items-center justify-center py-6">
+              <!-- Candle Flames & Cake Illustration -->
+              <div class="relative w-64 h-52 sm:h-56 flex flex-col items-center justify-end mb-4">
+                <!-- Glowing heart aura behind cake -->
+                <div class="absolute -top-6 w-44 h-44 bg-softPink/60 rounded-full blur-2xl pointer-events-none"></div>
+                <!-- 3 Floating Glowing Candles with Flickering Flames -->
+                <div class="flex items-end justify-center gap-6 mb-2 relative z-20">
+                  <!-- Candle 1 -->
+                  <div class="candle-wrapper flex flex-col items-center">
+                    <div
+                      class="flame flickering-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_12px_#ff9800] -mb-1"
+                      id="flame-1"></div>
+                    <div class="w-1.5 h-3 bg-gray-700 rounded-t-sm"></div>
+                    <div
+                      class="w-3.5 h-10 bg-gradient-to-b from-rose-200 to-primaryRose rounded-sm border border-white/50 shadow-sm">
+                    </div>
+                  </div>
+                  <!-- Candle 2 (Center taller) -->
+                  <div class="candle-wrapper flex flex-col items-center">
+                    <div
+                      class="flame flickering-flame w-5 h-7 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_16px_#ff9800] -mb-1"
+                      id="flame-2"></div>
+                    <div class="w-1.5 h-3.5 bg-gray-700 rounded-t-sm"></div>
+                    <div
+                      class="w-4 h-14 bg-gradient-to-b from-amber-100 to-rose-300 rounded-sm border border-white/50 shadow-sm">
+                    </div>
+                  </div>
+                  <!-- Candle 3 -->
+                  <div class="candle-wrapper flex flex-col items-center">
+                    <div
+                      class="flame flickering-flame w-4 h-6 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_12px_#ff9800] -mb-1"
+                      id="flame-3"></div>
+                    <div class="w-1.5 h-3 bg-gray-700 rounded-t-sm"></div>
+                    <div
+                      class="w-3.5 h-10 bg-gradient-to-b from-rose-200 to-primaryRose rounded-sm border border-white/50 shadow-sm">
+                    </div>
+                  </div>
+                </div>
+                <!-- Cake Top Tier -->
+                <div
+                  class="w-36 h-12 bg-gradient-to-r from-softPink via-white to-softPink rounded-t-2xl shadow-md border-t-2 border-white relative z-10 flex items-center justify-around px-2">
+                  <div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
+                  <div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
+                  <div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
+                  <div class="w-3 h-3 rounded-full bg-primaryRose/60"></div>
+                </div>
+                <!-- Cake Bottom Tier -->
+                <div
+                  class="w-52 h-16 bg-gradient-to-r from-rose-200 via-softPink to-rose-200 rounded-t-xl shadow-lg border-t-2 border-white relative z-10 flex items-center justify-around px-4">
+                  <span class="font-script text-deepRose font-bold text-lg select-none">Thirishan</span>
+                </div>
+                <!-- Cake Plate -->
+                <div
+                  class="w-60 h-3 bg-gradient-to-r from-gray-200 via-white to-gray-200 rounded-full shadow-lg relative z-0">
+                </div>
+              </div>
+              <!-- Blow Candles Action Button -->
+              <button
+                class="mt-2 px-6 py-2.5 rounded-full bg-white/90 hover:bg-white text-deepRose font-semibold text-sm border-2 border-primaryRose shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                id="blow-candles-btn" onclick="blowCandles()">
+                <i class="w-4 h-4" data-lucide="wind"></i>
+                <span id="blow-btn-text">Make a Wish &amp; Blow Candles 🎂</span>
+              </button>
+            </div>
+            <hr class="border-softPink/60 my-6" />
+            <!-- Interactive Envelope with Birthday Letter -->
+            <div class="flex flex-col items-center">
+              <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">Personal Birthday
+                Letter</span>
+              <div
+                class="cursor-pointer group relative w-full max-w-sm p-4 bg-gradient-to-r from-softPink/40 via-white to-softPink/40 rounded-2xl border-2 border-dashed border-primaryRose/50 hover:border-primaryRose transition-all duration-300 hover:shadow-lg flex items-center gap-4 text-left"
+                onclick="openLetterModal()">
+                <div
+                  class="w-12 h-12 rounded-xl bg-gradient-to-br from-primaryRose to-deepRose flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                  <i class="w-6 h-6" data-lucide="mail-heart"></i>
+                </div>
+                <div>
+                  <h4 class="font-serif font-bold text-darkPurple text-base">To My Special Person</h4>
+                  <p class="text-xs text-gray-500">Tap here to unfold the heartfelt letter ♡</p>
+                </div>
+                <div class="ml-auto text-primaryRose">
+                  <i class="w-5 h-5 group-hover:translate-x-1 transition-transform" data-lucide="chevron-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom Journey Completion Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pb-8">
+            <button
+              class="px-5 py-3 rounded-full bg-white/80 hover:bg-white text-gray-600 font-medium text-sm border border-softPink transition-all flex items-center gap-2"
+              onclick="goToPage(4)">
+              <i class="w-4 h-4" data-lucide="arrow-left"></i>
+              <span>Back to Memories</span>
+            </button>
+            <button
+              class="px-7 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+              onclick="goToPage(1)">
+              <i class="w-4 h-4" data-lucide="rotate-ccw"></i>
+              <span>Relive Our Journey ♡</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- ============================================================== -->
+  <!-- MODAL: GLASSMORPHIC ROMANTIC MUSIC PLAYER & SOUNDTRACK STUDIO   -->
+  <!-- ============================================================== -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-darkPurple/60 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300"
+    id="music-modal">
+    <div
+      class="glass-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/90 transform scale-95 transition-all duration-300 overflow-hidden"
+      onclick="event.stopPropagation()">
+      <!-- Subtle decorative blurred orb -->
+      <div
+        class="absolute -top-12 -right-12 w-40 h-40 bg-softPink rounded-full blur-3xl opacity-70 pointer-events-none">
+      </div>
+      <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-primaryRose/20 rounded-full blur-2xl pointer-events-none">
+      </div>
+      <!-- Close button -->
+      <button
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors z-10"
+        onclick="closeMusicModal()">
+        <i class="w-4 h-4" data-lucide="x"></i>
+      </button>
+      <!-- Header -->
+      <div class="flex items-center gap-2.5 mb-5 relative z-10">
+        <div
+          class="w-9 h-9 rounded-xl bg-gradient-to-br from-primaryRose to-deepRose text-white flex items-center justify-center shadow-md">
+          <i class="w-5 h-5" data-lucide="music-2"></i>
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-serif font-bold text-darkPurple leading-none">Our Melody Studio</h3>
+          <p class="text-xs text-primaryRose font-medium mt-0.5">Customize the love soundtrack for Thirishan</p>
+        </div>
+      </div>
+      <!-- Now Playing Glassmorphic Player Card -->
+      <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-softPink/70 shadow-sm mb-5 relative z-10">
+        <div class="flex items-center gap-4">
+          <!-- Animated Vinyl Disc -->
+          <div
+            class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center rounded-full bg-gradient-to-tr from-[#1b1220] via-[#382033] to-[#120817] shadow-xl border-2 border-white/80"
+            id="modal-vinyl-disc">
+            <!-- Vinyl Grooves -->
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/10 flex items-center justify-center">
+              <div
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-primaryRose to-deepRose flex items-center justify-center border-2 border-white/40">
+                <i class="w-3.5 h-3.5 text-white fill-white" data-lucide="heart"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Track Information & Equalizer -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span
+                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-softPink text-deepRose uppercase tracking-wider">Now
+                Playing</span>
+              <div class="flex items-end gap-0.5 h-3 ml-auto" id="modal-eq-wave">
+                <span class="w-1 bg-primaryRose rounded-full eq-bar-1"></span>
+                <span class="w-1 bg-primaryRose rounded-full eq-bar-2"></span>
+                <span class="w-1 bg-primaryRose rounded-full eq-bar-3"></span>
+                <span class="w-1 bg-primaryRose rounded-full eq-bar-4"></span>
+                <span class="w-1 bg-primaryRose rounded-full eq-bar-5"></span>
+              </div>
+            </div>
+            <h4 class="font-serif font-bold text-darkPurple text-base sm:text-lg truncate" id="player-track-name">
+              Romantic Piano Romance</h4>
+            <p class="text-xs text-gray-500 font-sans truncate" id="player-track-sub">Synthesized Pure Piano Acoustic
+            </p>
+            <!-- Time & Track Progress Indicator -->
+            <div class="mt-2.5 flex items-center justify-between text-[11px] text-gray-400">
+              <span id="player-time-current">0:00</span>
+              <span class="text-primaryRose font-medium" id="audio-type-badge">Acoustic Audio</span>
+              <span id="player-time-total">Looping ∞</span>
+            </div>
+            <div class="w-full bg-softPink/60 rounded-full h-1.5 mt-1 overflow-hidden">
+              <div class="bg-gradient-to-r from-primaryRose to-deepRose h-full rounded-full transition-all duration-300"
+                id="player-progress-bar" style="width: 45%;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Player Controls Bar -->
+        <div class="mt-4 pt-3 border-t border-softPink/40 flex items-center justify-between gap-3">
+          <!-- Play/Pause Main Button -->
+          <button
+            class="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition-all"
+            onclick="togglePlayPauseFromModal()">
+            <i class="w-4 h-4 fill-white" data-lucide="play" id="modal-play-icon"></i>
+            <span id="modal-play-btn-text">Play</span>
+          </button>
+          <!-- Volume Control -->
+          <div class="flex items-center gap-2 flex-1 max-w-[200px]">
+            <button class="text-gray-400 hover:text-deepRose transition-colors" onclick="toggleMute()"
+              title="Mute/Unmute">
+              <i class="w-4 h-4" data-lucide="volume-2" id="volume-icon"></i>
+            </button>
+            <input class="w-full cursor-pointer accent-primaryRose" id="volume-slider" max="1" min="0"
+              oninput="changeVolume(this.value)" step="0.05" type="range" value="0.75" />
+            <span class="text-[11px] text-gray-500 font-semibold w-7 text-right" id="volume-value-text">75%</span>
+          </div>
+        </div>
+      </div>
+      <!-- Track Selection Tabs -->
+      <div class="space-y-4 relative z-10">
+        <div>
+          <label class="block text-xs font-semibold text-darkPurple uppercase tracking-wider mb-2">
+            Choose Romantic Soundscapes:
+          </label>
+          <!-- 4 Romantic Presets -->
+          <div class="grid grid-cols-2 gap-2" id="track-presets-grid">
+            <!-- Preset 1 -->
+            <button
+              class="preset-card text-left p-2.5 rounded-xl border-2 border-primaryRose bg-white shadow-sm flex items-center gap-2.5 transition-all group"
+              onclick="selectPresetTrack('piano')">
+              <div
+                class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
+                <i class="w-4 h-4" data-lucide="sparkle"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-darkPurple truncate">Piano Romance</div>
+                <div class="text-[10px] text-gray-400 truncate">Synthesized Acoustic</div>
+              </div>
+            </button>
+            <!-- Preset 2 -->
+            <button
+              class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group"
+              onclick="selectPresetTrack('ballad')">
+              <div
+                class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
+                <i class="w-4 h-4" data-lucide="heart"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-darkPurple truncate">Love Ballad</div>
+                <div class="text-[10px] text-gray-400 truncate">Warm Melodic Chords</div>
+              </div>
+            </button>
+            <!-- Preset 3 -->
+            <button
+              class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group"
+              onclick="selectPresetTrack('sunset')">
+              <div
+                class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
+                <i class="w-4 h-4" data-lucide="sunset"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-darkPurple truncate">Sunset Strings</div>
+                <div class="text-[10px] text-gray-400 truncate">Dreamy Ambient Synth</div>
+              </div>
+            </button>
+            <!-- Preset 4 -->
+            <button
+              class="preset-card text-left p-2.5 rounded-xl border border-softPink bg-white/70 hover:bg-white text-left flex items-center gap-2.5 transition-all group"
+              onclick="selectPresetTrack('lofi')">
+              <div
+                class="w-8 h-8 rounded-lg bg-softPink text-deepRose flex items-center justify-center flex-shrink-0 group-hover:bg-primaryRose group-hover:text-white transition-colors">
+                <i class="w-4 h-4" data-lucide="moon-star"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-darkPurple truncate">Soft Lofi Melody</div>
+                <div class="text-[10px] text-gray-400 truncate">Relaxing Heartbeats</div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <!-- Upload or Link Our Special Song -->
+        <div class="bg-softPink/30 rounded-2xl p-3 border border-softPink/60">
+          <span class="block text-xs font-semibold text-deepRose mb-1.5 flex items-center gap-1.5">
+            <i class="w-3.5 h-3.5" data-lucide="link-2"></i>
+            <span>Link or Upload Our Song (MP3)</span>
+          </span>
+          <div class="flex gap-2">
+            <input
+              class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-white border border-softPink focus:border-primaryRose focus:outline-none placeholder:text-gray-400"
+              id="custom-audio-url" placeholder="Paste direct MP3 URL here..." type="url" />
+            <button
+              class="px-3 py-1.5 rounded-xl bg-white border border-primaryRose text-primaryRose hover:bg-primaryRose hover:text-white text-xs font-medium transition-all"
+              onclick="applyCustomAudioUrl()">
+              Apply
+            </button>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-gray-500">
+            <span>Or choose local file:</span>
+            <label class="cursor-pointer text-primaryRose hover:underline font-semibold flex items-center gap-1">
+              <i class="w-3 h-3" data-lucide="upload"></i>
+              <span>Select File</span>
+              <input accept="audio/*" class="hidden" id="custom-audio-file" onchange="handleAudioFileUpload(event)"
+                type="file" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <!-- Save as Soundtrack Button -->
+      <div class="mt-5 pt-3 border-t border-softPink/40 flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-1 text-[11px] text-gray-400">
+          <i class="w-3.5 h-3.5 text-primaryRose" data-lucide="check"></i>
+          <span id="soundtrack-save-hint">Auto-saves to browser memory</span>
+        </div>
+        <button
+          class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-xs sm:text-sm shadow-lg hover:shadow-primaryRose/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+          onclick="saveAsOurSoundtrack()">
+          <i class="w-4 h-4 fill-white" data-lucide="heart"></i>
+          <span>Set as Our Soundtrack ♡</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================== -->
+  <!-- MODAL: GIFT & APOLOGY CARD POPUP                               -->
+  <!-- ============================================================== -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    id="message-modal">
+    <div
+      class="glass-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white transform scale-95 transition-transform duration-300">
+      <!-- Close button -->
+      <button
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors"
+        onclick="closeModal()">
+        <i class="w-4 h-4" data-lucide="x"></i>
+      </button>
+      <!-- Modal Badge -->
+      <div class="flex items-center gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-softPink text-deepRose" id="modal-category-badge">
           Thank You Message
         </span>
-<span class="text-xs text-gray-400 font-medium" id="modal-num-badge">Box #1</span>
-</div>
-<!-- Modal Header -->
-<h3 class="text-2xl font-serif font-bold text-darkPurple mb-4" id="modal-title">
+        <span class="text-xs text-gray-400 font-medium" id="modal-num-badge">Box #1</span>
+      </div>
+      <!-- Modal Header -->
+      <h3 class="text-2xl font-serif font-bold text-darkPurple mb-4" id="modal-title">
         Message Title
       </h3>
-<!-- Modal Message Body (Letter Style) -->
-<div class="bg-white/80 rounded-2xl p-5 border border-softPink/50 shadow-inner mb-6">
-<p class="text-base text-gray-700 leading-relaxed font-sans italic" id="modal-message-body">
+      <!-- Modal Message Body (Letter Style) -->
+      <div class="bg-white/80 rounded-2xl p-5 border border-softPink/50 shadow-inner mb-6">
+        <p class="text-base text-gray-700 leading-relaxed font-sans italic" id="modal-message-body">
           "Thank you for staying by my side, even during my hardest days."
         </p>
-</div>
-<!-- Action Footer -->
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-1.5 text-xs text-primaryRose font-medium">
-<i class="w-4 h-4 fill-primaryRose" data-lucide="heart"></i>
-<span>With all my love</span>
-</div>
-<button class="px-6 py-2 rounded-full bg-primaryRose text-white font-medium text-sm hover:bg-deepRose transition-colors shadow-md" onclick="closeModal()">
+      </div>
+      <!-- Action Footer -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5 text-xs text-primaryRose font-medium">
+          <i class="w-4 h-4 fill-primaryRose" data-lucide="heart"></i>
+          <span>With all my love</span>
+        </div>
+        <button
+          class="px-6 py-2 rounded-full bg-primaryRose text-white font-medium text-sm hover:bg-deepRose transition-colors shadow-md"
+          onclick="closeModal()">
           Keep in Heart ♡
         </button>
-</div>
-</div>
-</div>
-<!-- ============================================================== -->
-<!-- MODAL: BIRTHDAY LETTER UNFOLD POPUP                            -->
-<!-- ============================================================== -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="letter-modal">
-<div class="bg-[#FFFDF9] relative w-full max-w-xl rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-double border-softPink transform scale-95 transition-transform duration-300 max-h-[85vh] overflow-y-auto">
-<!-- Close button -->
-<button class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors" onclick="closeLetterModal()">
-<i class="w-4 h-4" data-lucide="x"></i>
-</button>
-<!-- Letter Header -->
-<div class="text-center mb-6">
-<span class="font-script text-2xl text-primaryRose">Dearest Thirishan,</span>
-<h3 class="text-2xl sm:text-3xl font-serif font-bold text-darkPurple mt-1">
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================== -->
+  <!-- MODAL: BIRTHDAY LETTER UNFOLD POPUP                            -->
+  <!-- ============================================================== -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    id="letter-modal">
+    <div
+      class="bg-[#FFFDF9] relative w-full max-w-xl rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-double border-softPink transform scale-95 transition-transform duration-300 max-h-[85vh] overflow-y-auto">
+      <!-- Close button -->
+      <button
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-softPink/60 hover:bg-softPink text-deepRose flex items-center justify-center transition-colors"
+        onclick="closeLetterModal()">
+        <i class="w-4 h-4" data-lucide="x"></i>
+      </button>
+      <!-- Letter Header -->
+      <div class="text-center mb-6">
+        <span class="font-script text-2xl text-primaryRose">Dearest Thirishan,</span>
+        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-darkPurple mt-1">
           A Letter From My Soul
         </h3>
-<div class="w-16 h-0.5 bg-primaryRose/50 mx-auto mt-2"></div>
-</div>
-<!-- Letter Content -->
-<div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed font-sans">
-<p class="font-serif italic text-lg text-deepRose font-medium">
+        <div class="w-16 h-0.5 bg-primaryRose/50 mx-auto mt-2"></div>
+      </div>
+      <!-- Letter Content -->
+      <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed font-sans">
+        <p class="font-serif italic text-lg text-deepRose font-medium">
           Happy Birthday, my special person!
         </p>
-<p>
-          May your life always be filled with happiness, love, success and beautiful moments. Thank you for being such an important and irreplaceable part of my life.
+        <p>
+          May your life always be filled with happiness, love, success and beautiful moments. Thank you for being such
+          an important and irreplaceable part of my life.
         </p>
-<p>
-          I hope this little surprise brings a beautiful smile to your face. You deserve all the happiness in the world, today and for every tomorrow to come.
+        <p>
+          I hope this little surprise brings a beautiful smile to your face. You deserve all the happiness in the world,
+          today and for every tomorrow to come.
         </p>
-<p class="font-script text-2xl text-deepRose text-right pt-4">
-          Forever grateful for you,<br/>
+        <p class="font-script text-2xl text-deepRose text-right pt-4">
+          Forever grateful for you,<br />
           Yours always ❤️
         </p>
-</div>
-<!-- Letter Footer Action -->
-<div class="mt-8 text-center">
-<button class="px-8 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-lg hover:shadow-primaryRose/40 hover:scale-105 active:scale-95 transition-all" onclick="closeLetterModal()">
+      </div>
+      <!-- Letter Footer Action -->
+      <div class="mt-8 text-center">
+        <button
+          class="px-8 py-3 rounded-full bg-gradient-to-r from-primaryRose to-deepRose text-white font-medium text-sm shadow-lg hover:shadow-primaryRose/40 hover:scale-105 active:scale-95 transition-all"
+          onclick="closeLetterModal()">
           I Love You ♡
         </button>
-</div>
-</div>
-</div>
-<!-- ============================================================== -->
-<!-- MODAL: PHOTO PREVIEW FULLSCREEN                                -->
-<!-- ============================================================== -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300" id="photo-preview-modal" onclick="closePhotoPreview()">
-<div class="relative max-w-3xl w-full p-2" onclick="event.stopPropagation()">
-<button class="absolute -top-10 right-0 text-white hover:text-softPink transition-colors flex items-center gap-1 text-sm" onclick="closePhotoPreview()">
-<span>Close</span>
-<i class="w-5 h-5" data-lucide="x"></i>
-</button>
-<img class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl border-2 border-white/20" id="modal-full-img" src=""/>
-<p class="text-center text-white/90 font-serif text-lg mt-3" id="modal-full-caption"></p>
-</div>
-</div>
-<!-- ============================================================== -->
-<!-- JAVASCRIPT: DATA & INTERACTION LOGIC                           -->
-<!-- ============================================================== -->
-<script src="js/script.js"></script>
-</body></html>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================== -->
+  <!-- MODAL: PHOTO PREVIEW FULLSCREEN                                -->
+  <!-- ============================================================== -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"
+    id="photo-preview-modal" onclick="closePhotoPreview()">
+    <div class="relative max-w-3xl w-full p-2" onclick="event.stopPropagation()">
+      <button
+        class="absolute -top-10 right-0 text-white hover:text-softPink transition-colors flex items-center gap-1 text-sm"
+        onclick="closePhotoPreview()">
+        <span>Close</span>
+        <i class="w-5 h-5" data-lucide="x"></i>
+      </button>
+      <img class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl border-2 border-white/20"
+        id="modal-full-img" src="" />
+      <p class="text-center text-white/90 font-serif text-lg mt-3" id="modal-full-caption"></p>
+    </div>
+  </div>
+  <!-- ============================================================== -->
+  <!-- JAVASCRIPT: DATA & INTERACTION LOGIC                           -->
+  <!-- ============================================================== -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -95,10 +95,8 @@ function verifyPassword() {
   const lockIcon = document.getElementById('lock-icon');
   const lockContainer = document.getElementById('lock-icon-container');
 
-  const val = input.value.trim().toLowerCase();
-
-  // Accepted passwords: blank/demo, or "thirishan", "love", "thangam", "birthday", "1234"
-  const isValid = (val === '' || val === 'thirishan' || val === 'thangam' || val === 'love' || val === 'birthday' || val === '1234');
+  const val = input.value.trim();
+  const isValid = (val === '0920');
 
   if (isValid) {
     // Success State
@@ -619,7 +617,7 @@ function loadSavedSoundtrack() {
         changeVolume(currentVolume);
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function updateMusicPlayerUI() {

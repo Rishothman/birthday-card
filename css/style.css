@@ -1,57 +1,140 @@
 /* Custom romantic animations & glow effects */
 @keyframes floatParticle {
-  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
-  50% { opacity: 0.8; }
-  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
+
 @keyframes pulseGlow {
-  0%, 100% { filter: drop-shadow(0 0 15px rgba(214, 107, 138, 0.5)); transform: scale(1); }
-  50% { filter: drop-shadow(0 0 25px rgba(214, 107, 138, 0.9)); transform: scale(1.04); }
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 15px rgba(214, 107, 138, 0.5));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 25px rgba(214, 107, 138, 0.9));
+    transform: scale(1.04);
+  }
 }
+
 @keyframes gentleWiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-3deg); }
-  75% { transform: rotate(3deg); }
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-3deg);
+  }
+
+  75% {
+    transform: rotate(3deg);
+  }
 }
+
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-8px); }
-  40%, 80% { transform: translateX(8px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
 }
+
 @keyframes candleFlicker {
-  0%, 100% { transform: scale(1) translate(-50%, -50%); opacity: 0.9; }
-  50% { transform: scale(1.15, 0.9) translate(-48%, -52%); opacity: 1; filter: drop-shadow(0 0 12px #ffc107); }
+
+  0%,
+  100% {
+    transform: scale(1) translate(-50%, -50%);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.15, 0.9) translate(-48%, -52%);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #ffc107);
+  }
 }
+
 @keyframes eqWave {
-  0%, 100% { height: 4px; }
-  50% { height: 22px; }
+
+  0%,
+  100% {
+    height: 4px;
+  }
+
+  50% {
+    height: 22px;
+  }
 }
 
 .flickering-flame {
   animation: candleFlicker 1.2s infinite ease-in-out;
 }
+
 .shake-anim {
   animation: shake 0.5s ease-in-out;
 }
+
 .pulse-glow {
   animation: pulseGlow 3s infinite ease-in-out;
 }
+
 .box-hover:hover {
   animation: gentleWiggle 0.6s ease-in-out infinite;
 }
-.eq-bar-1 { animation: eqWave 0.8s ease-in-out infinite; }
-.eq-bar-2 { animation: eqWave 0.6s ease-in-out infinite 0.2s; }
-.eq-bar-3 { animation: eqWave 0.9s ease-in-out infinite 0.4s; }
-.eq-bar-4 { animation: eqWave 0.7s ease-in-out infinite 0.1s; }
-.eq-bar-5 { animation: eqWave 0.85s ease-in-out infinite 0.3s; }
+
+.eq-bar-1 {
+  animation: eqWave 0.8s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eqWave 0.6s ease-in-out infinite 0.2s;
+}
+
+.eq-bar-3 {
+  animation: eqWave 0.9s ease-in-out infinite 0.4s;
+}
+
+.eq-bar-4 {
+  animation: eqWave 0.7s ease-in-out infinite 0.1s;
+}
+
+.eq-bar-5 {
+  animation: eqWave 0.85s ease-in-out infinite 0.3s;
+}
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #FFF5F7;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #D66B8A;
   border-radius: 9999px;
@@ -78,6 +161,7 @@
   box-shadow: 0 10px 30px rgba(146, 46, 80, 0.15);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 .polaroid:hover {
   transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
   box-shadow: 0 20px 40px rgba(146, 46, 80, 0.25);
@@ -91,6 +175,7 @@ input[type=range] {
   border-radius: 9999px;
   height: 6px;
 }
+
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
   height: 16px;
@@ -101,6 +186,7 @@ input[type=range]::-webkit-slider-thumb {
   cursor: pointer;
   transition: transform 0.15s ease;
 }
+
 input[type=range]::-webkit-slider-thumb:hover {
   transform: scale(1.2);
 }
