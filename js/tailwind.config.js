@@ -1,20 +1,25 @@
 tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        romanticBg: '#FFF5F7',
-        softPink: '#F5D5DF',
-        primaryRose: '#D66B8A',
-        deepRose: '#922E50',
-        darkPurple: '#241828',
-        glassBg: 'rgba(255, 255, 255, 0.75)',
-        glassBorder: 'rgba(245, 213, 223, 0.6)'
-      },
-      fontFamily: {
-        serif: ['"Playfair Display"', 'serif'],
-        script: ['"Dancing Script"', 'cursive'],
-        sans: ['"Poppins"', 'sans-serif'],
+      theme: {
+        extend: {
+          colors: {
+            spideyDark: '#080C14',
+            spideyNoir: '#0F172A',
+            spideyRed: '#E23636',
+            spideyCrimson: '#B11313',
+            heroBlue: '#0284C7',
+            electricBlue: '#38BDF8',
+            spideyCobalt: '#1D4ED8',
+            deepWebNavy: '#0A1128',
+            techGlass: 'rgba(15, 23, 42, 0.78)',
+            spideyBorder: 'rgba(226, 54, 54, 0.35)',
+            electricBorder: 'rgba(56, 189, 248, 0.4)'
+          },
+          fontFamily: {
+            hero: ['"Bangers"', 'cursive', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
       }
     }
-  }
-}
