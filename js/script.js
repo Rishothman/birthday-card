@@ -1,4 +1,3 @@
-
 // Initialize Lucide icons
 lucide.createIcons();
 
@@ -33,7 +32,6 @@ const promiseData = [
   "I wish our forever never came to an end."
 ];
 
-
 // State Variables
 let currentPage = 1;
 let openedThankYouGifts = new Set();
@@ -61,8 +59,10 @@ function goToPage(pageNumber) {
 
   currentPage = pageNumber;
 
-  document.getElementById('current-step-display').innerText = `0${pageNumber}`;
-  document.getElementById('journey-progress-bar').style.width = `${pageNumber * 20}%`;
+  const stepEl = document.getElementById('current-step-display');
+  const progressEl = document.getElementById('journey-progress-bar');
+  if (stepEl) stepEl.innerText = `0${pageNumber}`;
+  if (progressEl) progressEl.style.width = `${pageNumber * 20}%`;
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -82,23 +82,29 @@ function verifyPassword() {
   const eyeLeft = document.getElementById('spider-eye-left');
   const eyeRight = document.getElementById('spider-eye-right');
 
-  const val = input.value.trim();
+  const val = input ? input.value.trim() : '';
   const isValid = val === '0920';
 
   if (isValid) {
-    // Success State
-    feedback.className = "min-h-[28px] text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-cyan-300 opacity-100 font-mono";
-    feedbackText.innerHTML = "SPIDER-SENSE TINGLING! Access Granted! 🕷️ ♡";
+    if (feedback) {
+      feedback.className = "min-h-[28px] text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-cyan-300 opacity-100 font-mono";
+    }
+    if (feedbackText) {
+      feedbackText.innerHTML = "SPIDER-SENSE TINGLING! Access Granted! 🕷️ ♡";
+    }
 
-    // Spider Eye Unlock Animation (Glows neon green / cyan)
-    lockContainer.classList.remove('spidey-pulse-glow');
-    lockContainer.classList.add('scale-110', 'border-cyan-400', 'shadow-[0_0_35px_#38bdf8]');
-    eyeLeft.classList.add('bg-cyan-300', 'shadow-[0_0_15px_#38bdf8]');
-    eyeRight.classList.add('bg-cyan-300', 'shadow-[0_0_15px_#38bdf8]');
+    if (lockContainer) {
+      lockContainer.classList.remove('spidey-pulse-glow');
+      lockContainer.classList.add('scale-110', 'border-cyan-400', 'shadow-[0_0_35px_#38bdf8]');
+    }
+    if (eyeLeft) eyeLeft.classList.add('bg-cyan-300', 'shadow-[0_0_15px_#38bdf8]');
+    if (eyeRight) eyeRight.classList.add('bg-cyan-300', 'shadow-[0_0_15px_#38bdf8]');
 
-    lockIcon.setAttribute('data-lucide', 'lock-keyhole-open');
-    lockIcon.classList.add('text-cyan-300');
-    lucide.createIcons();
+    if (lockIcon) {
+      lockIcon.setAttribute('data-lucide', 'lock-keyhole-open');
+      lockIcon.classList.add('text-cyan-300');
+      lucide.createIcons();
+    }
 
     triggerConfetti(0.5);
 
@@ -109,26 +115,34 @@ function verifyPassword() {
     setTimeout(() => {
       goToPage(2);
     }, 1100);
-
   } else {
-    feedback.className = "min-h-[28px] text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-red-400 opacity-100 font-mono";
-    feedbackText.innerText = "ACCESS DENIED! Did you forget our bond code? 😭";
-    passwordBox.classList.add('shake-anim');
-    setTimeout(() => {
-      passwordBox.classList.remove('shake-anim');
-    }, 600);
+    playTone(220, 0.14, 'sawtooth');
+    if (feedback) {
+      feedback.className = "min-h-[28px] text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-red-400 opacity-100 font-mono";
+    }
+    if (feedbackText) {
+      feedbackText.innerText = "ACCESS DENIED! Did you forget our bond code? 😭";
+    }
+    if (passwordBox) {
+      passwordBox.classList.add('shake-anim');
+      setTimeout(() => {
+        passwordBox.classList.remove('shake-anim');
+      }, 600);
+    }
   }
 }
 
 function togglePasswordVisibility() {
   const input = document.getElementById('secret-password-input');
   const eyeIcon = document.getElementById('eye-icon');
+  if (!input) return;
+
   if (input.type === 'password') {
     input.type = 'text';
-    eyeIcon.setAttribute('data-lucide', 'eye-off');
+    if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye-off');
   } else {
     input.type = 'password';
-    eyeIcon.setAttribute('data-lucide', 'eye');
+    if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
   }
   lucide.createIcons();
 }
@@ -144,11 +158,12 @@ function openGiftModal(type, id) {
 
     const box = document.getElementById(`ty-box-${id}`);
     if (box) {
-      box.querySelector('.status-badge').classList.remove('opacity-0');
+      const badge = box.querySelector('.status-badge');
+      if (badge) badge.classList.remove('opacity-0');
       box.classList.add('bg-slate-900', 'border-cyan-400');
     }
-    document.getElementById('page2-counter').innerText = `${openedThankYouGifts.size} of 7 capsules opened`;
-
+    const counter = document.getElementById('page2-counter');
+    if (counter) counter.innerText = `${openedThankYouGifts.size} of 7 capsules opened`;
   } else {
     data = sorryMessages.find(m => m.id === id);
     title = `Heartfelt Apology #${id}`;
@@ -157,30 +172,47 @@ function openGiftModal(type, id) {
 
     const box = document.getElementById(`sorry-box-${id}`);
     if (box) {
-      box.querySelector('.status-badge').classList.remove('opacity-0');
+      const badge = box.querySelector('.status-badge');
+      if (badge) badge.classList.remove('opacity-0');
       box.classList.add('bg-slate-900', 'border-spideyRed');
     }
-    document.getElementById('page3-counter').innerText = `${openedSorryGifts.size} of 6 apologies read`;
+    const counter = document.getElementById('page3-counter');
+    if (counter) counter.innerText = `${openedSorryGifts.size} of 6 apologies read`;
   }
 
-  document.getElementById('modal-category-badge').innerText = catBadge;
-  document.getElementById('modal-num-badge').innerText = `Capsule #${id}`;
-  document.getElementById('modal-title').innerText = title;
-  document.getElementById('modal-message-body').innerText = `"${data.text}"`;
+  if (!data) return;
+
+  const catEl = document.getElementById('modal-category-badge');
+  const numEl = document.getElementById('modal-num-badge');
+  const titleEl = document.getElementById('modal-title');
+  const bodyEl = document.getElementById('modal-message-body');
+  if (catEl) catEl.innerText = catBadge;
+  if (numEl) numEl.innerText = `Capsule #${id}`;
+  if (titleEl) titleEl.innerText = title;
+  if (bodyEl) bodyEl.innerText = `"${data.text}"`;
 
   const modal = document.getElementById('message-modal');
-  modal.classList.remove('opacity-0', 'pointer-events-none');
-  modal.querySelector('.comic-glass').classList.remove('scale-95');
-  modal.querySelector('.comic-glass').classList.add('scale-100');
+  if (modal) {
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    const glass = modal.querySelector('.comic-glass');
+    if (glass) {
+      glass.classList.remove('scale-95');
+      glass.classList.add('scale-100');
+    }
+  }
 
   triggerConfetti(0.2);
 }
 
 function closeModal() {
   const modal = document.getElementById('message-modal');
+  if (!modal) return;
   modal.classList.add('opacity-0', 'pointer-events-none');
-  modal.querySelector('.comic-glass').classList.add('scale-95');
-  modal.querySelector('.comic-glass').classList.remove('scale-100');
+  const glass = modal.querySelector('.comic-glass');
+  if (glass) {
+    glass.classList.add('scale-95');
+    glass.classList.remove('scale-100');
+  }
 }
 
 // --- Page 04: Our 8 Promises Slider ---
@@ -188,23 +220,29 @@ function updateGalleryUI() {
   const caption = document.getElementById('gallery-main-caption');
   const date = document.getElementById('gallery-main-date');
   const number = document.getElementById('promise-number');
-  caption.classList.remove('promise-text-animate');
-  void caption.offsetWidth;
-  caption.innerText = promiseData[currentGalleryIndex];
-  caption.classList.add('promise-text-animate');
-  date.innerText = "A promise from my heart, forever. ♡";
-  number.innerText = `Promise ${String(currentGalleryIndex + 1).padStart(2, '0')} of 08`;
 
-  const dots = document.getElementById('gallery-dots').querySelectorAll('button');
-  dots.forEach((dot, idx) => {
-    if (idx === currentGalleryIndex) {
-      dot.className = "w-4 h-2.5 rounded-full bg-spideyRed transition-all";
-      dot.setAttribute('aria-current', 'true');
-    } else {
-      dot.className = "w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all";
-      dot.removeAttribute('aria-current');
-    }
-  });
+  if (caption) {
+    caption.classList.remove('promise-text-animate');
+    void caption.offsetWidth;
+    caption.innerText = promiseData[currentGalleryIndex];
+    caption.classList.add('promise-text-animate');
+  }
+  if (date) date.innerText = "A promise from my heart, forever. ♡";
+  if (number) number.innerText = `Promise ${String(currentGalleryIndex + 1).padStart(2, '0')} of 08`;
+
+  const dotsContainer = document.getElementById('gallery-dots');
+  if (dotsContainer) {
+    const dots = dotsContainer.querySelectorAll('button');
+    dots.forEach((dot, idx) => {
+      if (idx === currentGalleryIndex) {
+        dot.className = "w-4 h-2.5 rounded-full bg-spideyRed transition-all";
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all";
+        dot.removeAttribute('aria-current');
+      }
+    });
+  }
 }
 
 function nextPhoto() {
@@ -226,66 +264,86 @@ function setPhoto(idx) {
 function openPhotoPreview() {
   const modal = document.getElementById('photo-preview-modal');
   const img = document.getElementById('modal-full-img');
+  const mainImg = document.getElementById('gallery-main-img');
   const caption = document.getElementById('modal-full-caption');
-  img.src = document.getElementById('gallery-main-img').src;
-  caption.innerText = promiseData[currentGalleryIndex];
-  modal.classList.remove('opacity-0', 'pointer-events-none');
+  if (img && mainImg) img.src = mainImg.src;
+  if (caption) caption.innerText = promiseData[currentGalleryIndex];
+  if (modal) modal.classList.remove('opacity-0', 'pointer-events-none');
 }
 
 function closePhotoPreview() {
   const modal = document.getElementById('photo-preview-modal');
-  modal.classList.add('opacity-0', 'pointer-events-none');
+  if (modal) modal.classList.add('opacity-0', 'pointer-events-none');
 }
-
 
 // --- Page 05: Cake & Candle Blowing ---
 function blowCandles() {
-  const flames = [document.getElementById('flame-1'), document.getElementById('flame-2'), document.getElementById('flame-3')];
+  const flames = [
+    document.getElementById('flame-1'),
+    document.getElementById('flame-2'),
+    document.getElementById('flame-3')
+  ];
   const btn = document.getElementById('blow-candles-btn');
   const btnText = document.getElementById('blow-btn-text');
 
   if (!candlesExtinguished) {
     flames.forEach(f => {
+      if (!f) return;
       f.classList.remove('flickering-flame');
       f.style.opacity = '0';
       f.style.transition = 'all 0.5s ease-out';
     });
 
     candlesExtinguished = true;
-    btnText.innerText = "Wish Made! Relight Candles ✨🕷️";
-    btn.classList.add('border-emerald-400', 'text-emerald-400');
+    if (btnText) btnText.innerText = "Wish Made! Relight Candles ✨🕷️";
+    if (btn) btn.classList.add('border-emerald-400', 'text-emerald-400');
 
     triggerConfetti(1.2);
   } else {
     flames.forEach(f => {
+      if (!f) return;
       f.classList.add('flickering-flame');
       f.style.opacity = '1';
     });
     candlesExtinguished = false;
-    btnText.innerText = "Make a Wish & Blow Candles 🎂🕸️";
-    btn.classList.remove('border-emerald-400', 'text-emerald-400');
+    if (btnText) btnText.innerText = "Make a Wish & Blow Candles 🎂🕸️";
+    if (btn) btn.classList.remove('border-emerald-400', 'text-emerald-400');
   }
 }
 
 function openLetterModal() {
   const modal = document.getElementById('letter-modal');
+  if (!modal) return;
   modal.classList.remove('opacity-0', 'pointer-events-none');
-  modal.querySelector('.comic-glass').classList.remove('scale-95');
-  modal.querySelector('.comic-glass').classList.add('scale-100');
+  const glass = modal.querySelector('.comic-glass');
+  if (glass) {
+    glass.classList.remove('scale-95');
+    glass.classList.add('scale-100');
+  }
   triggerConfetti(0.4);
 }
 
 function closeLetterModal() {
   const modal = document.getElementById('letter-modal');
+  if (!modal) return;
   modal.classList.add('opacity-0', 'pointer-events-none');
-  modal.querySelector('.comic-glass').classList.add('scale-95');
-  modal.querySelector('.comic-glass').classList.remove('scale-100');
+  const glass = modal.querySelector('.comic-glass');
+  if (glass) {
+    glass.classList.add('scale-95');
+    glass.classList.remove('scale-100');
+  }
 }
 
+// ==============================================================
+// MUSIC PLAYER — YouTube + Direct Audio + Local Files + SFX
+// ==============================================================
 
-// ==============================================================
-// MUSIC PLAYER — YouTube links, direct audio URLs and local files
-// ==============================================================
+const DEFAULT_TRACK = {
+  type: 'audio',
+  url: './audio/soundtrack.mp3',
+  title: 'Our Special Song ♡',
+  subtitle: 'Our Personal MP3 Soundtrack'
+};
 
 let isMusicPlaying = false;
 let currentTrackType = '';
@@ -295,114 +353,105 @@ let localAudioObjectUrl = '';
 let currentVolume = 0.75;
 let isMuted = false;
 
-const musicAudio = document.getElementById('romantic-audio');
-const youtubeWrap = document.getElementById('youtube-player-wrap');
-const youtubeFrame = document.getElementById('youtube-player');
+let musicAudio = null;
+let youtubeWrap = null;
+let youtubeFrame = null;
 
-// Extract YouTube video ID
+// Lightweight Web Audio API sound effect for clicks/unlocks
+let sfxCtx = null;
+function playTone(freq = 600, duration = 0.08, type = 'sine') {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!sfxCtx) sfxCtx = new AudioCtx();
+    if (sfxCtx.state === 'suspended') sfxCtx.resume();
+
+    const osc = sfxCtx.createOscillator();
+    const gain = sfxCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, sfxCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + duration);
+
+    osc.connect(gain);
+    gain.connect(sfxCtx.destination);
+    osc.start();
+    osc.stop(sfxCtx.currentTime + duration);
+  } catch (e) {}
+}
+
 function extractYouTubeVideoId(rawUrl) {
   try {
     const url = new URL(rawUrl);
     const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
-
-    if (host === 'youtu.be') {
-      return url.pathname.split('/').filter(Boolean)[0] || '';
-    }
-
-    if (
-      ['youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)
-    ) {
-      if (url.pathname === '/watch') {
-        return url.searchParams.get('v') || '';
-      }
-
+    if (host === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || '';
+    if (['youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+      if (url.pathname === '/watch') return url.searchParams.get('v') || '';
       const parts = url.pathname.split('/').filter(Boolean);
-
-      if (['embed', 'shorts', 'live'].includes(parts[0])) {
-        return parts[1] || '';
-      }
+      if (['embed', 'shorts', 'live'].includes(parts[0])) return parts[1] || '';
     }
-  } catch (error) {
-    console.warn('Invalid YouTube URL:', error);
-  }
-
+  } catch (error) {}
   return '';
 }
 
-// Show feedback message
+function buildYouTubeEmbedUrl(videoId, autoplay = 1) {
+  const originParam =
+    window.location.origin && window.location.origin !== 'null'
+      ? `&origin=${encodeURIComponent(window.location.origin)}`
+      : '';
+  return (
+    `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` +
+    `?enablejsapi=1&autoplay=${autoplay}&controls=1&playsinline=1&rel=0` +
+    `&loop=1&playlist=${encodeURIComponent(videoId)}${originParam}`
+  );
+}
+
 function showAudioLinkFeedback(message, success = false) {
   const feedback = document.getElementById('audio-link-feedback');
-
   if (!feedback) return;
-
   feedback.textContent = message;
-
-  feedback.classList.remove(
-    'hidden',
-    'text-rose-300',
-    'text-cyan-300'
-  );
-
-  feedback.classList.add(
-    success ? 'text-cyan-300' : 'text-rose-300'
-  );
+  feedback.classList.remove('hidden', 'text-rose-300', 'text-cyan-300');
+  feedback.classList.add(success ? 'text-cyan-300' : 'text-rose-300');
 }
 
-// Send commands to YouTube iframe
 function postYouTubeCommand(func, args = []) {
   if (!youtubeFrame || !youtubeFrame.contentWindow) return;
-
   youtubeFrame.contentWindow.postMessage(
-    JSON.stringify({
-      event: 'command',
-      func,
-      args
-    }),
-    'https://www.youtube.com'
+    JSON.stringify({ event: 'command', func, args }),
+    '*'
   );
 }
 
-// Update music labels
 function setMusicTrackLabels(title, subtitle, badge) {
-  document.getElementById('player-track-name').textContent = title;
-  document.getElementById('player-track-sub').textContent = subtitle;
-  document.getElementById('audio-type-badge').textContent = badge;
+  const nameEl = document.getElementById('player-track-name');
+  const subEl = document.getElementById('player-track-sub');
+  const badgeEl = document.getElementById('audio-type-badge');
+  if (nameEl) nameEl.textContent = title;
+  if (subEl) subEl.textContent = subtitle;
+  if (badgeEl) badgeEl.textContent = badge;
 }
 
-// Stop current music
 function stopCurrentMusic() {
-  if (musicAudio) {
-    musicAudio.pause();
-  }
-
-  if (youtubeVideoId) {
-    postYouTubeCommand('pauseVideo');
-  }
-
+  if (musicAudio) musicAudio.pause();
+  if (youtubeVideoId) postYouTubeCommand('pauseVideo');
   isMusicPlaying = false;
   updateMusicPlayerUI();
 }
 
-// Apply YouTube or direct audio URL
 function applyCustomAudioUrl() {
   const input = document.getElementById('custom-audio-url');
-  const value = input.value.trim();
+  const value = input ? input.value.trim() : '';
 
   if (!value) {
-    showAudioLinkFeedback(
-      'Please paste a YouTube link or a direct audio-file URL.'
-    );
+    showAudioLinkFeedback('Please paste a YouTube link or a direct audio-file URL.');
     return;
   }
 
   let parsed;
-
   try {
     parsed = new URL(value);
   } catch (error) {
-    showAudioLinkFeedback(
-      'Please enter a complete valid URL beginning with https://'
-    );
+    showAudioLinkFeedback('Please enter a complete valid URL beginning with https://');
     return;
   }
 
@@ -412,85 +461,61 @@ function applyCustomAudioUrl() {
   }
 
   stopCurrentMusic();
-
   youtubeVideoId = extractYouTubeVideoId(value);
   customAudioSourceUrl = value;
 
-  // YOUTUBE MUSIC
   if (youtubeVideoId) {
     currentTrackType = 'youtube';
+    if (musicAudio) {
+      musicAudio.pause();
+      musicAudio.removeAttribute('src');
+      musicAudio.load();
+    }
+    if (youtubeWrap) youtubeWrap.classList.remove('hidden');
+    if (youtubeFrame) {
+      const targetVolume = isMuted ? 0 : Math.round(currentVolume * 100);
+      youtubeFrame.onload = () => {
+        if (!isMuted) postYouTubeCommand('unMute');
+        postYouTubeCommand('setVolume', [targetVolume]);
+        postYouTubeCommand('playVideo');
+      };
+      youtubeFrame.src = buildYouTubeEmbedUrl(youtubeVideoId, 1);
+    }
 
-    musicAudio.pause();
-    musicAudio.removeAttribute('src');
-    musicAudio.load();
-
-    youtubeWrap.classList.remove('hidden');
-
-    const embedUrl =
-      `https://www.youtube.com/embed/${encodeURIComponent(youtubeVideoId)}` +
-      '?enablejsapi=1&autoplay=1&controls=1&playsinline=1&rel=0' +
-      `&loop=1&playlist=${encodeURIComponent(youtubeVideoId)}`;
-
-    youtubeFrame.src = embedUrl;
-
-    setMusicTrackLabels(
-      'Our YouTube Soundtrack ♡',
-      'Playing from YouTube',
-      'YouTube'
-    );
-
-    showAudioLinkFeedback(
-      'YouTube link added. Use the visible YouTube player to start playback if it does not autoplay.',
-      true
-    );
-
+    setMusicTrackLabels('Our YouTube Soundtrack ♡', 'Playing from YouTube', 'YouTube');
+    showAudioLinkFeedback('YouTube link loaded! If it pauses, tap Play inside the video box.', true);
     isMusicPlaying = true;
     updateMusicPlayerUI();
-
   } else {
-
-    // DIRECT AUDIO URL
     currentTrackType = 'audio';
+    if (youtubeWrap) youtubeWrap.classList.add('hidden');
+    if (youtubeFrame) youtubeFrame.src = 'about:blank';
 
-    youtubeWrap.classList.add('hidden');
-    youtubeFrame.src = 'about:blank';
+    if (musicAudio) {
+      musicAudio.src = value;
+      musicAudio.volume = isMuted ? 0 : currentVolume;
+      setMusicTrackLabels('Our Chosen Track ♡', 'Direct audio stream', 'Audio URL');
 
-    musicAudio.src = value;
-    musicAudio.volume = isMuted ? 0 : currentVolume;
-
-    setMusicTrackLabels(
-      'Our Chosen Track ♡',
-      'Direct audio stream',
-      'Audio URL'
-    );
-
-    musicAudio.play()
-      .then(() => {
-        isMusicPlaying = true;
-        updateMusicPlayerUI();
-
-        showAudioLinkFeedback(
-          'Your audio link is playing.',
-          true
-        );
-      })
-      .catch(() => {
-        isMusicPlaying = false;
-        updateMusicPlayerUI();
-
-        showAudioLinkFeedback(
-          'This link is not a playable direct audio file. Try a public MP3, WAV or supported audio URL.'
-        );
-      });
+      musicAudio.play()
+        .then(() => {
+          isMusicPlaying = true;
+          updateMusicPlayerUI();
+          showAudioLinkFeedback('Your audio link is playing.', true);
+        })
+        .catch((err) => {
+          console.error('Audio play failed:', err);
+          isMusicPlaying = false;
+          updateMusicPlayerUI();
+          showAudioLinkFeedback('Could not play this link. Use a direct .mp3/.wav URL or upload a file.');
+        });
+    }
   }
 
   triggerConfetti(0.2);
 }
 
-// Upload music from computer
 function handleAudioFileUpload(event) {
   const file = event.target.files && event.target.files[0];
-
   if (!file) return;
 
   if (!file.type.startsWith('audio/')) {
@@ -499,190 +524,181 @@ function handleAudioFileUpload(event) {
   }
 
   stopCurrentMusic();
-
   youtubeVideoId = '';
   currentTrackType = 'audio';
 
-  youtubeWrap.classList.add('hidden');
-  youtubeFrame.src = 'about:blank';
+  if (youtubeWrap) youtubeWrap.classList.add('hidden');
+  if (youtubeFrame) youtubeFrame.src = 'about:blank';
 
-  if (localAudioObjectUrl) {
-    URL.revokeObjectURL(localAudioObjectUrl);
-  }
-
+  if (localAudioObjectUrl) URL.revokeObjectURL(localAudioObjectUrl);
   localAudioObjectUrl = URL.createObjectURL(file);
   customAudioSourceUrl = localAudioObjectUrl;
 
-  musicAudio.src = localAudioObjectUrl;
-  musicAudio.volume = isMuted ? 0 : currentVolume;
-
-  setMusicTrackLabels(
-    file.name.replace(/\.[^/.]+$/, ''),
-    'Local uploaded audio',
-    'Local File'
-  );
-
-  musicAudio.play()
-    .then(() => {
-      isMusicPlaying = true;
-      updateMusicPlayerUI();
-
-      showAudioLinkFeedback(
-        'Your selected audio file is playing.',
-        true
-      );
-    })
-    .catch(() => {
-      showAudioLinkFeedback(
-        'The selected audio file could not be played.'
-      );
-    });
-
-  triggerConfetti(0.3);
-}
-
-// Play music
-function playAudio() {
-
-  // YouTube
-  if (currentTrackType === 'youtube' && youtubeVideoId) {
-    youtubeWrap.classList.remove('hidden');
-
-    postYouTubeCommand('playVideo');
-
-    postYouTubeCommand('setVolume', [
-      isMuted ? 0 : Math.round(currentVolume * 100)
-    ]);
-
-    isMusicPlaying = true;
-    updateMusicPlayerUI();
-
-    return;
-  }
-
-  // Direct audio or uploaded file
-  if (currentTrackType === 'audio' && musicAudio && musicAudio.src) {
+  if (musicAudio) {
+    musicAudio.src = localAudioObjectUrl;
     musicAudio.volume = isMuted ? 0 : currentVolume;
+    setMusicTrackLabels(file.name.replace(/\.[^/.]+$/, ''), 'Local uploaded audio', 'Local File');
 
     musicAudio.play()
       .then(() => {
         isMusicPlaying = true;
         updateMusicPlayerUI();
+        showAudioLinkFeedback('Your selected audio file is playing.', true);
       })
       .catch(() => {
-        isMusicPlaying = false;
-        updateMusicPlayerUI();
-
-        showAudioLinkFeedback(
-          'The audio could not be played. Check the link or file.'
-        );
+        showAudioLinkFeedback('The selected audio file could not be played.');
       });
+  }
 
+  triggerConfetti(0.3);
+}
+
+function playAudio() {
+  playTone(620, 0.07);
+
+  if (currentTrackType === 'youtube' && youtubeVideoId) {
+    const targetVolume = isMuted ? 0 : Math.round(currentVolume * 100);
+    if (youtubeWrap) youtubeWrap.classList.remove('hidden');
+
+    if (youtubeFrame) {
+      const needsLoad = !youtubeFrame.src || youtubeFrame.src === 'about:blank';
+      if (needsLoad) {
+        youtubeFrame.onload = () => {
+          if (!isMuted) postYouTubeCommand('unMute');
+          postYouTubeCommand('setVolume', [targetVolume]);
+          postYouTubeCommand('playVideo');
+        };
+        youtubeFrame.src = buildYouTubeEmbedUrl(youtubeVideoId, 1);
+      } else {
+        if (!isMuted) postYouTubeCommand('unMute');
+        postYouTubeCommand('setVolume', [targetVolume]);
+        postYouTubeCommand('playVideo');
+      }
+    }
+
+    isMusicPlaying = true;
+    updateMusicPlayerUI();
     return;
   }
 
-  showAudioLinkFeedback(
-    'Paste a YouTube/direct audio link or select an audio file first.'
-  );
+  if (currentTrackType === 'audio' && musicAudio && musicAudio.src) {
+    musicAudio.volume = isMuted ? 0 : currentVolume;
+    musicAudio.play()
+      .then(() => {
+        isMusicPlaying = true;
+        updateMusicPlayerUI();
+      })
+      .catch((err) => {
+        console.error('Playback blocked or failed:', err);
+        isMusicPlaying = false;
+        updateMusicPlayerUI();
+        showAudioLinkFeedback('Tap Play again or upload a local MP3 file.');
+      });
+    return;
+  }
+
+  loadDefaultTrack(true);
 }
 
-// Pause music
 function pauseAudio() {
-  if (currentTrackType === 'youtube') {
-    postYouTubeCommand('pauseVideo');
-  }
-
-  if (musicAudio) {
-    musicAudio.pause();
-  }
-
+  playTone(440, 0.07);
+  if (currentTrackType === 'youtube') postYouTubeCommand('pauseVideo');
+  if (musicAudio) musicAudio.pause();
   isMusicPlaying = false;
   updateMusicPlayerUI();
 }
 
-// Play / Pause toggle
 function toggleMusic() {
-  if (isMusicPlaying) {
-    pauseAudio();
-  } else {
-    playAudio();
-  }
+  if (isMusicPlaying) pauseAudio();
+  else playAudio();
 }
 
 function togglePlayPauseFromModal() {
   toggleMusic();
 }
 
-// Change volume
 function changeVolume(value) {
-  currentVolume = Math.max(
-    0,
-    Math.min(1, Number.parseFloat(value) || 0)
-  );
+  currentVolume = Math.max(0, Math.min(1, Number.parseFloat(value) || 0));
+  const volText = document.getElementById('volume-value-text');
+  if (volText) volText.textContent = `${Math.round(currentVolume * 100)}%`;
 
-  document.getElementById('volume-value-text').textContent =
-    `${Math.round(currentVolume * 100)}%`;
-
-  if (musicAudio) {
-    musicAudio.volume = isMuted ? 0 : currentVolume;
-  }
-
+  if (musicAudio) musicAudio.volume = isMuted ? 0 : currentVolume;
   if (currentTrackType === 'youtube') {
-    postYouTubeCommand('setVolume', [
-      isMuted ? 0 : Math.round(currentVolume * 100)
-    ]);
+    if (!isMuted && currentVolume > 0) postYouTubeCommand('unMute');
+    postYouTubeCommand('setVolume', [isMuted ? 0 : Math.round(currentVolume * 100)]);
   }
 }
 
-// Mute / Unmute
 function toggleMute() {
   isMuted = !isMuted;
-
   const icon = document.getElementById('volume-icon');
+  if (icon) icon.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
 
-  icon.setAttribute(
-    'data-lucide',
-    isMuted ? 'volume-x' : 'volume-2'
-  );
-
-  if (musicAudio) {
-    musicAudio.volume = isMuted ? 0 : currentVolume;
-  }
-
+  if (musicAudio) musicAudio.volume = isMuted ? 0 : currentVolume;
   if (currentTrackType === 'youtube') {
-    postYouTubeCommand('setVolume', [
-      isMuted ? 0 : Math.round(currentVolume * 100)
-    ]);
+    if (!isMuted) postYouTubeCommand('unMute');
+    postYouTubeCommand('setVolume', [isMuted ? 0 : Math.round(currentVolume * 100)]);
   }
-
   lucide.createIcons();
 }
 
-// Save soundtrack
+function loadDefaultTrack(autoPlay = false) {
+  if (!DEFAULT_TRACK || !DEFAULT_TRACK.url) return;
+  customAudioSourceUrl = DEFAULT_TRACK.url;
+
+  if (DEFAULT_TRACK.type === 'youtube') {
+    youtubeVideoId = extractYouTubeVideoId(DEFAULT_TRACK.url) || DEFAULT_TRACK.url;
+    currentTrackType = 'youtube';
+    if (youtubeWrap) youtubeWrap.classList.remove('hidden');
+    if (youtubeFrame) {
+      if (autoPlay) {
+        const targetVolume = isMuted ? 0 : Math.round(currentVolume * 100);
+        youtubeFrame.onload = () => {
+          if (!isMuted) postYouTubeCommand('unMute');
+          postYouTubeCommand('setVolume', [targetVolume]);
+          postYouTubeCommand('playVideo');
+        };
+      } else {
+        youtubeFrame.onload = null;
+      }
+      youtubeFrame.src = buildYouTubeEmbedUrl(youtubeVideoId, autoPlay ? 1 : 0);
+    }
+    setMusicTrackLabels(DEFAULT_TRACK.title, DEFAULT_TRACK.subtitle, 'YouTube');
+    if (autoPlay) {
+      isMusicPlaying = true;
+      updateMusicPlayerUI();
+    }
+  } else {
+    currentTrackType = 'audio';
+    if (musicAudio) {
+      musicAudio.src = DEFAULT_TRACK.url;
+      musicAudio.volume = isMuted ? 0 : currentVolume;
+      setMusicTrackLabels(DEFAULT_TRACK.title, DEFAULT_TRACK.subtitle, 'Default');
+      if (autoPlay) {
+        musicAudio.play()
+          .then(() => {
+            isMusicPlaying = true;
+            updateMusicPlayerUI();
+          })
+          .catch(() => {});
+      }
+    }
+  }
+}
+
 function saveAsOurSoundtrack() {
   try {
-    if (
-      !customAudioSourceUrl ||
-      !['youtube', 'audio'].includes(currentTrackType)
-    ) {
-      showAudioLinkFeedback(
-        'Add a YouTube or direct audio link before saving.'
-      );
+    if (!customAudioSourceUrl || !['youtube', 'audio'].includes(currentTrackType)) {
+      showAudioLinkFeedback('Add a YouTube or direct audio link before saving.');
       return;
     }
-
-    // Local uploaded files cannot be saved after refresh
-    const isWebUrl = /^https?:\/\//i.test(customAudioSourceUrl);
-
-    if (!isWebUrl) {
-      showAudioLinkFeedback(
-        'Local files work for this visit only. Paste a web link to save it.'
-      );
+    if (!/^https?:\/\//i.test(customAudioSourceUrl)) {
+      showAudioLinkFeedback('Local files work for this visit only. Paste a web link to save it.');
       return;
     }
 
     localStorage.setItem(
-      'thirishan_soundtrack_choice',
+      'thirishan_soundtrack_choice_v2',
       JSON.stringify({
         trackType: currentTrackType,
         customUrl: customAudioSourceUrl,
@@ -691,86 +707,60 @@ function saveAsOurSoundtrack() {
     );
 
     const hint = document.getElementById('soundtrack-save-hint');
-
-    hint.textContent =
-      "Saved as Thirishan's official Spidey soundtrack! ♡";
-
-    hint.classList.add('text-cyan-400', 'font-semibold');
-
+    if (hint) {
+      hint.textContent = "Saved as Thirishan's official Spidey soundtrack! ♡";
+      hint.classList.add('text-cyan-400', 'font-semibold');
+    }
     triggerConfetti(0.4);
-
     setTimeout(closeMusicModal, 800);
-
   } catch (error) {
-    console.error('Could not save soundtrack:', error);
-
-    showAudioLinkFeedback(
-      'Could not save the soundtrack in this browser.'
-    );
+    showAudioLinkFeedback('Could not save the soundtrack in this browser.');
   }
 }
 
-// Load previously saved soundtrack
 function loadSavedSoundtrack() {
   try {
-    const saved = localStorage.getItem(
-      'thirishan_soundtrack_choice'
-    );
-
-    if (!saved) return;
-
-    const config = JSON.parse(saved);
-
-    if (config.customUrl) {
-      document.getElementById('custom-audio-url').value =
-        config.customUrl;
-
-      customAudioSourceUrl = config.customUrl;
-
-      youtubeVideoId = extractYouTubeVideoId(
-        config.customUrl
-      );
-
-      currentTrackType = youtubeVideoId
-        ? 'youtube'
-        : 'audio';
-
-      setMusicTrackLabels(
-        youtubeVideoId
-          ? 'Our YouTube Soundtrack ♡'
-          : 'Our Chosen Track ♡',
-
-        youtubeVideoId
-          ? 'Saved YouTube soundtrack'
-          : 'Saved direct audio link',
-
-        youtubeVideoId
-          ? 'YouTube'
-          : 'Audio URL'
-      );
+    const saved = localStorage.getItem('thirishan_soundtrack_choice_v2');
+    if (!saved) {
+      loadDefaultTrack(false);
+      return;
     }
 
+    const config = JSON.parse(saved);
     if (typeof config.volume === 'number') {
-      currentVolume = Math.max(
-        0,
-        Math.min(1, config.volume)
-      );
-
-      document.getElementById('volume-slider').value =
-        currentVolume;
-
+      currentVolume = Math.max(0, Math.min(1, config.volume));
+      const slider = document.getElementById('volume-slider');
+      if (slider) slider.value = currentVolume;
       changeVolume(currentVolume);
     }
 
+    if (config.customUrl) {
+      const input = document.getElementById('custom-audio-url');
+      if (input) input.value = config.customUrl;
+      customAudioSourceUrl = config.customUrl;
+      youtubeVideoId = extractYouTubeVideoId(config.customUrl);
+      currentTrackType = youtubeVideoId ? 'youtube' : 'audio';
+
+      if (currentTrackType === 'youtube') {
+        if (youtubeWrap) youtubeWrap.classList.remove('hidden');
+        if (youtubeFrame) {
+          youtubeFrame.onload = null;
+          youtubeFrame.src = buildYouTubeEmbedUrl(youtubeVideoId, 0);
+        }
+        setMusicTrackLabels('Our YouTube Soundtrack ♡', 'Saved YouTube soundtrack', 'YouTube');
+      } else if (musicAudio) {
+        musicAudio.src = config.customUrl;
+        musicAudio.volume = isMuted ? 0 : currentVolume;
+        setMusicTrackLabels('Our Chosen Track ♡', 'Saved direct audio link', 'Audio URL');
+      }
+    } else {
+      loadDefaultTrack(false);
+    }
   } catch (error) {
-    console.warn(
-      'Could not load saved soundtrack:',
-      error
-    );
+    loadDefaultTrack(false);
   }
 }
 
-// Update music player UI
 function updateMusicPlayerUI() {
   const discIcon = document.getElementById('music-disc-icon');
   const statusText = document.getElementById('music-status-text');
@@ -781,105 +771,58 @@ function updateMusicPlayerUI() {
   const modalEqWave = document.getElementById('modal-eq-wave');
 
   if (isMusicPlaying) {
-    statusText.textContent = 'Spidey Beat ♫';
-
-    discIcon.classList.add('animate-spin');
-
-    navEq.classList.remove('hidden');
-    navEq.classList.add('flex');
-
-    modalVinyl.classList.add('animate-spin');
-
-    modalPlayIcon.setAttribute('data-lucide', 'pause');
-    modalPlayBtnText.textContent = 'Pause';
-
-    modalEqWave.classList.remove('opacity-40');
-
+    if (statusText) statusText.textContent = 'Spidey Beat ♫';
+    if (discIcon) discIcon.classList.add('animate-spin');
+    if (navEq) {
+      navEq.classList.remove('hidden');
+      navEq.classList.add('flex');
+    }
+    if (modalVinyl) modalVinyl.classList.add('animate-spin');
+    if (modalPlayIcon) modalPlayIcon.setAttribute('data-lucide', 'pause');
+    if (modalPlayBtnText) modalPlayBtnText.textContent = 'Pause';
+    if (modalEqWave) modalEqWave.classList.remove('opacity-40');
   } else {
-    statusText.textContent = 'Spidey Soundtrack ♫';
-
-    discIcon.classList.remove('animate-spin');
-
-    navEq.classList.add('hidden');
-    navEq.classList.remove('flex');
-
-    modalVinyl.classList.remove('animate-spin');
-
-    modalPlayIcon.setAttribute('data-lucide', 'play');
-    modalPlayBtnText.textContent = 'Play';
-
-    modalEqWave.classList.add('opacity-40');
+    if (statusText) statusText.textContent = 'Spidey Soundtrack ♫';
+    if (discIcon) discIcon.classList.remove('animate-spin');
+    if (navEq) {
+      navEq.classList.add('hidden');
+      navEq.classList.remove('flex');
+    }
+    if (modalVinyl) modalVinyl.classList.remove('animate-spin');
+    if (modalPlayIcon) modalPlayIcon.setAttribute('data-lucide', 'play');
+    if (modalPlayBtnText) modalPlayBtnText.textContent = 'Play';
+    if (modalEqWave) modalEqWave.classList.add('opacity-40');
   }
 
   lucide.createIcons();
 }
 
-// Open music modal
 function openMusicModal() {
   const modal = document.getElementById('music-modal');
-
-  modal.classList.remove(
-    'opacity-0',
-    'pointer-events-none'
-  );
-
+  if (!modal) return;
+  modal.classList.remove('opacity-0', 'pointer-events-none');
   const card = modal.querySelector('.comic-glass');
-
-  card.classList.remove('scale-95');
-  card.classList.add('scale-100');
+  if (card) {
+    card.classList.remove('scale-95');
+    card.classList.add('scale-100');
+  }
 }
 
-// Close music modal
 function closeMusicModal() {
   const modal = document.getElementById('music-modal');
-
-  modal.classList.add(
-    'opacity-0',
-    'pointer-events-none'
-  );
-
+  if (!modal) return;
+  modal.classList.add('opacity-0', 'pointer-events-none');
   const card = modal.querySelector('.comic-glass');
-
-  card.classList.add('scale-95');
-  card.classList.remove('scale-100');
+  if (card) {
+    card.classList.add('scale-95');
+    card.classList.remove('scale-100');
+  }
 }
-
-// Close modal when clicking outside the music card
-document.getElementById('music-modal').addEventListener(
-  'click',
-  (event) => {
-    if (event.target.id === 'music-modal') {
-      closeMusicModal();
-    }
-  }
-);
-
-// Audio events
-musicAudio.addEventListener('play', () => {
-  if (currentTrackType === 'audio') {
-    isMusicPlaying = true;
-    updateMusicPlayerUI();
-  }
-});
-
-musicAudio.addEventListener('pause', () => {
-  if (currentTrackType === 'audio') {
-    isMusicPlaying = false;
-    updateMusicPlayerUI();
-  }
-});
-
-musicAudio.addEventListener('ended', () => {
-  isMusicPlaying = false;
-  updateMusicPlayerUI();
-});
-
-// Load saved soundtrack when the page starts
-loadSavedSoundtrack();
 
 // --- Floating Ambient Spidey Web & Spark Particles Generator ---
 function createAmbientSpideyParticles() {
   const container = document.getElementById('particles-container');
+  if (!container) return;
   const spideySymbols = ['🕸️', '🕷️', '✨', '⚡', '❤️', '🕷️'];
 
   for (let i = 0; i < 20; i++) {
@@ -917,9 +860,42 @@ function triggerConfetti(intensity = 0.5) {
 
 // On Load Initialization
 window.addEventListener('DOMContentLoaded', () => {
+  musicAudio = document.getElementById('romantic-audio');
+  youtubeWrap = document.getElementById('youtube-player-wrap');
+  youtubeFrame = document.getElementById('youtube-player');
+
+  const musicModal = document.getElementById('music-modal');
+  if (musicModal) {
+    musicModal.addEventListener('click', (event) => {
+      if (event.target.id === 'music-modal') {
+        closeMusicModal();
+      }
+    });
+  }
+
+  if (musicAudio) {
+    musicAudio.addEventListener('play', () => {
+      if (currentTrackType === 'audio') {
+        isMusicPlaying = true;
+        updateMusicPlayerUI();
+      }
+    });
+
+    musicAudio.addEventListener('pause', () => {
+      if (currentTrackType === 'audio') {
+        isMusicPlaying = false;
+        updateMusicPlayerUI();
+      }
+    });
+
+    musicAudio.addEventListener('ended', () => {
+      isMusicPlaying = false;
+      updateMusicPlayerUI();
+    });
+  }
+
   createAmbientSpideyParticles();
   lucide.createIcons();
   loadSavedSoundtrack();
   updateMusicPlayerUI();
 });
-
